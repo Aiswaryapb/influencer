@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UpSwing Digital — Influencer Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.bunny.net/css?family=cabinet-grotesk:400,500,600,700,800,900" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* UpSwing Brand Colors */
+  --navy:#1A2240;
+  --navy-deep:#0F1629;
+  --navy-mid:#1E2A4A;
+  --green:#2A6E3F;
+  --green-mid:#318B4A;
+  --green-bright:#3EA55A;
+  --green-neon:#48C96A;
+  --green-pale:#E5F5EB;
+  --green-ultra:#F0FAF3;
+  --ink:#0D1117;
+  --white:#FFFFFF;
+  --cream:#F7F9F7;
+  --body-bg:#F5F7F5;
+  --card-bg:#FFFFFF;
+  --muted:#6B7688;
+  --muted2:#94A3B4;
+  --rule-light:rgba(26,34,64,0.09);
+  --rule-dark:rgba(255,255,255,0.07);
+  --g:'Cabinet Grotesk',sans-serif;
+  --p:'Poppins',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--p);background:var(--body-bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* ── PAGES ── */
+.page{display:none}
+.page.active{display:block}
+
+/* ══ NAV ══ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  height:64px;padding:0 56px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(15,22,41,0.97);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--rule-dark);
+}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.nav-badge{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--green),var(--green-neon));display:flex;align-items:center;justify-content:center;font-family:var(--g);font-size:16px;font-weight:900;color:#fff}
+.nav-brand{font-family:var(--g);font-size:16px;font-weight:800;color:#fff;letter-spacing:-0.01em}
+.nav-dept{font-size:10px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--green-neon)}
+.nav-r{display:flex;align-items:center;gap:20px}
+.nav-back{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:rgba(255,255,255,0.38);cursor:pointer;border:none;background:none;transition:color .2s}
+.nav-back:hover{color:var(--green-neon)}
+.nav-back svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.prog{position:fixed;top:64px;left:0;right:0;z-index:499;height:2px;background:rgba(255,255,255,0.04)}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(--green),var(--green-neon));width:0;transition:width .1s linear}
+
+/* ══ HERO — dark navy ══ */
+.hero-index{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:100px 72px 80px;position:relative;overflow:hidden;
+  background:var(--navy-deep);
+}
+.hero-mesh{
+  position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 70% 55% at 75% 20%, rgba(42,110,63,0.22) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 70% at 15% 85%, rgba(72,201,106,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(30,42,74,0.4) 0%, transparent 60%);
+  animation:meshAnim 14s ease-in-out infinite alternate;
+}
+@keyframes meshAnim{
+  0%{background:radial-gradient(ellipse 70% 55% at 75% 20%, rgba(42,110,63,0.22) 0%, transparent 55%),radial-gradient(ellipse 55% 70% at 15% 85%, rgba(72,201,106,0.08) 0%, transparent 50%)}
+  50%{background:radial-gradient(ellipse 70% 55% at 35% 35%, rgba(42,110,63,0.26) 0%, transparent 55%),radial-gradient(ellipse 55% 70% at 65% 70%, rgba(72,201,106,0.10) 0%, transparent 50%)}
+  100%{background:radial-gradient(ellipse 70% 55% at 60% 10%, rgba(42,110,63,0.18) 0%, transparent 55%),radial-gradient(ellipse 55% 70% at 25% 80%, rgba(72,201,106,0.07) 0%, transparent 50%)}
+}
+.hero-dots{
+  position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(circle,rgba(72,201,106,0.10) 1px,transparent 1px),
+    linear-gradient(rgba(72,201,106,0.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(72,201,106,0.02) 1px,transparent 1px);
+  background-size:28px 28px,80px 80px,80px 80px;
+  animation:dotsShift 22s linear infinite;
+}
+@keyframes dotsShift{0%{background-position:0 0,0 0,0 0}100%{background-position:56px 56px,80px 80px,80px 80px}}
+
+.hero-content{position:relative;z-index:2;max-width:1160px;margin:0 auto;width:100%}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--green-neon);margin-bottom:28px;animation:fadeUp .8s ease both;
+}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--green-neon)}
+.hero-h1{
+  font-family:var(--g);font-size:clamp(52px,7vw,100px);font-weight:900;
+  line-height:0.93;letter-spacing:-0.04em;margin-bottom:32px;
+  animation:fadeUp .9s .1s ease both;color:#fff;
+}
+.hero-h1 .l1{display:block}
+.hero-h1 .l2{display:block;color:var(--green-neon)}
+.hero-h1 .l3{display:block;color:rgba(255,255,255,0.18);font-size:0.45em;letter-spacing:-0.01em;margin-top:12px;font-family:var(--p);font-weight:300}
+.hero-sub{font-size:17px;font-weight:300;color:rgba(255,255,255,0.45);max-width:540px;line-height:1.82;margin-bottom:72px;animation:fadeUp .9s .2s ease both}
+.hero-stats{display:flex;gap:0;border-top:1px solid var(--rule-dark);padding-top:48px;animation:fadeUp .9s .35s ease both}
+.hstat{padding-right:48px;border-right:1px solid var(--rule-dark);margin-right:48px}
+.hstat:last-child{border-right:none;padding-right:0;margin-right:0}
+.hstat-v{font-family:var(--g);font-size:42px;font-weight:900;line-height:1;margin-bottom:5px;color:var(--green-neon)}
+.hstat-l{font-size:10px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.28)}
+.hero-index::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,var(--green),var(--green-neon),var(--green),transparent)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══ MARQUEE ══ */
+.marquee-outer{
+  background:#fff;border-top:1px solid var(--rule-light);border-bottom:1px solid var(--rule-light);
+  padding:0;overflow:hidden;position:relative;
+}
+.marquee-outer::before,.marquee-outer::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.marquee-outer::before{left:0;background:linear-gradient(90deg,#fff,transparent)}
+.marquee-outer::after{right:0;background:linear-gradient(-90deg,#fff,transparent)}
+.marquee-track{display:flex;width:max-content;animation:mScroll 32s linear infinite}
+.marquee-track:hover{animation-play-state:paused}
+@keyframes mScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.mlogo{display:flex;align-items:center;gap:8px;padding:16px 32px;border-right:1px solid var(--rule-light);height:56px;flex-shrink:0;white-space:nowrap;transition:background .2s;cursor:default}
+.mlogo:hover{background:var(--green-ultra)}
+.mlogo-icon{font-size:14px}
+.mlogo-name{font-family:var(--g);font-size:13px;font-weight:800;color:rgba(15,22,41,0.4);letter-spacing:-0.01em;transition:color .2s}
+.mlogo:hover .mlogo-name{color:var(--green)}
+.mlogo-tag{font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--green);background:var(--green-pale);padding:2px 8px;border-radius:100px}
+
+/* ══ TICKER ══ */
+.ticker-wrap{background:var(--navy);padding:13px 0;overflow:hidden}
+.ticker-track{display:flex;width:max-content;animation:mScroll 22s linear infinite}
+.ticker-item{display:flex;align-items:center;gap:12px;padding:0 32px;white-space:nowrap;font-family:var(--g);font-size:13px;font-weight:700;color:rgba(255,255,255,0.85);letter-spacing:-0.01em}
+.ticker-sep{color:var(--green-neon);font-size:14px}
+
+/* ══ STATS STRIP ══ */
+.stats-strip{background:#fff;border-bottom:1px solid var(--rule-light);padding:52px 72px}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.ss-item{text-align:center;padding:0 20px;border-right:1px solid var(--rule-light)}
+.ss-item:last-child{border-right:none}
+.ss-num{font-family:var(--g);font-size:42px;font-weight:900;color:var(--navy);line-height:1;margin-bottom:7px}
+.ss-num span{color:var(--green)}
+.ss-lbl{font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)}
+
+/* ══ CARD GRID SECTION ══ */
+.grid-section{padding:72px 72px 80px;max-width:1280px;margin:0 auto}
+.grid-hdr{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.grid-hdr h2{font-family:var(--g);font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-0.025em;color:var(--navy)}
+.grid-hdr h2 em{color:var(--green);font-style:normal}
+.grid-sub{font-size:13px;color:var(--muted);font-weight:400;margin-bottom:40px}
+
+/* ══ UNIFORM 3-COL CARD GRID ══ */
+.case-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  align-items:start;
+}
+
+/* ══ CASE CARD — white, tight, premium ══ */
+.ccard{
+  background:var(--card-bg);border-radius:18px;overflow:hidden;cursor:pointer;
+  border:1px solid var(--rule-light);
+  display:flex;flex-direction:column;
+  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s;
+  position:relative;
+}
+.ccard:hover{transform:translateY(-6px);box-shadow:0 20px 56px rgba(26,34,64,0.14);border-color:rgba(42,110,63,0.28)}
+.ccard-accent{height:3px;background:linear-gradient(90deg,var(--green),var(--green-neon))}
+.ccard-head{padding:18px 20px 0;display:flex;align-items:flex-start;justify-content:space-between}
+.ccard-cat{font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--green);background:var(--green-pale);padding:4px 10px;border-radius:100px;border:1px solid rgba(42,110,63,0.15)}
+.ccard-idx{font-family:var(--g);font-size:11px;font-weight:700;color:rgba(26,34,64,0.15);letter-spacing:0.04em}
+.ccard-body{padding:14px 20px;flex:1;display:flex;flex-direction:column}
+.ccard-brand{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+.ccard-title{font-family:var(--g);font-size:16px;font-weight:800;line-height:1.2;letter-spacing:-0.02em;margin-bottom:7px;color:var(--navy)}
+.ccard-hook{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:14px;font-weight:400}
+
+/* KPI strip inside card */
+.ccard-kpis{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:0;
+  border-top:1px solid var(--rule-light);border-bottom:1px solid var(--rule-light);
+  margin:0 -20px;padding:0 20px;
+}
+.kpi-item{padding:10px 0;display:flex;flex-direction:column}
+.kpi-item:nth-child(odd){border-right:1px solid var(--rule-light);padding-right:12px;margin-right:12px}
+.kpi-item:nth-child(3),.kpi-item:nth-child(4){border-top:1px solid var(--rule-light);margin-top:0}
+.kpi-v{font-family:var(--g);font-size:19px;font-weight:900;color:var(--navy);line-height:1}
+.kpi-v .ku{color:var(--green)}
+.kpi-l{font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+
+/* Proof strip */
+.ccard-proof{padding:12px 20px;background:var(--green-ultra);border-top:1px solid rgba(42,110,63,0.1)}
+.proof-label{font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+.proof-items{display:flex;flex-direction:column;gap:4px}
+.proof-item{font-size:11px;color:#334155;font-weight:400;line-height:1.5;display:flex;align-items:flex-start;gap:6px}
+.proof-item::before{content:'✓';color:var(--green);font-weight:800;font-size:10px;flex-shrink:0;margin-top:1px}
+
+/* CTA arrow at bottom of card */
+.ccard-footer{padding:12px 20px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule-light)}
+.ccard-arrow{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:5px;transition:gap .2s}
+.ccard:hover .ccard-arrow{gap:10px}
+.ccard-arrow svg{width:13px;height:13px;stroke:var(--green);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ══ QUOTE MARQUEE ══ */
+.quote-strip{
+  background:var(--navy);border-top:1px solid var(--rule-dark);
+  padding:36px 0;overflow:hidden;position:relative;
+}
+.quote-strip::before,.quote-strip::after{content:'';position:absolute;top:0;bottom:0;width:100px;z-index:2;pointer-events:none}
+.quote-strip::before{left:0;background:linear-gradient(90deg,var(--navy),transparent)}
+.quote-strip::after{right:0;background:linear-gradient(-90deg,var(--navy),transparent)}
+.qtrack{display:flex;width:max-content;animation:mScroll 55s linear infinite}
+.qtrack:hover{animation-play-state:paused}
+.qitem{padding:0 44px;border-right:1px solid var(--rule-dark);min-width:360px;flex-shrink:0}
+.q-text{font-size:13px;font-style:italic;color:rgba(255,255,255,0.6);font-weight:300;line-height:1.7;margin-bottom:8px}
+.q-attr{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--green-neon);display:flex;align-items:center;gap:8px}
+.q-attr::before{content:'';width:16px;height:1px;background:var(--green-neon)}
+
+/* ══ CTA BAND ══ */
+.cta-band{
+  background:var(--navy-deep);padding:88px 72px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-band::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(42,110,63,0.18) 0%,transparent 65%);pointer-events:none}
+.cta-band::after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(72,201,106,0.05) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.cta-band h2{font-family:var(--g);font-size:clamp(36px,5vw,62px);font-weight:900;color:#fff;line-height:1;letter-spacing:-0.03em;margin-bottom:16px;position:relative;z-index:1}
+.cta-band h2 em{color:var(--green-neon);font-style:normal}
+.cta-band p{font-size:17px;font-weight:300;color:rgba(255,255,255,0.4);max-width:440px;margin:0 auto 44px;position:relative;z-index:1}
+.cta-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-bottom:40px;position:relative;z-index:1}
+.cta-pill{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:100px;padding:8px 20px;font-size:13px;font-weight:400;color:rgba(255,255,255,0.5);display:flex;align-items:center;gap:7px}
+.cta-pill .dot{width:5px;height:5px;border-radius:50%;background:var(--green-neon)}
+.cta-btn{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--green-mid),var(--green-neon));color:#fff;font-family:var(--g);font-size:16px;font-weight:800;padding:17px 42px;border-radius:100px;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative;z-index:1}
+.cta-btn:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(42,110,63,0.4)}
+
+/* ══ FOOTER ══ */
+footer{background:#070C16;padding:36px 72px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule-dark)}
+footer .fl{font-family:var(--g);font-size:15px;font-weight:800;color:#fff}
+footer .fr{font-size:11px;color:rgba(255,255,255,0.2);font-weight:300}
+
+/* ══ BODY BG PATTERN ══ */
+#home .body-bg{
+  background:var(--body-bg);
+  position:relative;
+}
+#home .body-bg::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(circle,rgba(42,110,63,0.09) 1px,transparent 1px),
+    radial-gradient(circle,rgba(42,110,63,0.04) 1px,transparent 1px);
+  background-size:28px 28px,72px 72px;
+  background-position:0 0,14px 14px;
+}
+#home .body-bg > *{position:relative;z-index:1}
+
+/* ══ SCROLL REVEAL ══ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ══ CS PAGE — light ══ */
+.cs-page{padding-top:64px}
+.cs-hero{
+  padding:76px 72px 68px;position:relative;overflow:hidden;
+  min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;
+}
+.cs-hero-bg{position:absolute;inset:0;background:var(--hero-bg)}
+.cs-hero-pattern{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(255,255,255,0.06) 1px,transparent 1px),linear-gradient(rgba(255,255,255,0.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.015) 1px,transparent 1px);
+  background-size:28px 28px,72px 72px,72px 72px;
+}
+.cs-hero-orb{position:absolute;top:-80px;right:-60px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0.10) 0%,transparent 60%);pointer-events:none;animation:orbPulse 8s ease-in-out infinite}
+.cs-hero-orb2{position:absolute;bottom:-120px;left:-40px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(72,201,106,0.10) 0%,transparent 60%);pointer-events:none;animation:orbPulse 12s ease-in-out infinite reverse}
+/* Animated dot drift on CS hero */
+.cs-hero-dots{
+  position:absolute;inset:0;pointer-events:none;z-index:1;
+  background-image:radial-gradient(circle,rgba(255,255,255,0.07) 1px,transparent 1px);
+  background-size:28px 28px;
+  animation:dotsShift 18s linear infinite;
+}
+@keyframes orbPulse{0%,100%{transform:scale(1);opacity:0.8}50%{transform:scale(1.1);opacity:0.5}}
+.cs-hero-inner{max-width:960px;margin:0 auto;position:relative;z-index:2;width:100%}
+.cs-hero-eye{font-size:10px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.55);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.cs-hero-eye::before{content:'';width:28px;height:1px;background:rgba(255,255,255,0.5)}
+.cs-hero h1{font-family:var(--g);font-size:clamp(30px,5vw,58px);font-weight:900;line-height:1.02;letter-spacing:-0.03em;color:#fff;margin-bottom:16px}
+.cs-hero h1 em{font-style:italic;color:rgba(255,255,255,0.7);font-family:var(--p);font-weight:300}
+.cs-hero-sub{font-size:15px;font-weight:300;color:rgba(255,255,255,0.5);max-width:560px;line-height:1.85;margin-bottom:36px}
+.cs-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:44px}
+.cs-tag{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:100px;border:1px solid rgba(255,255,255,0.18);color:rgba(255,255,255,0.5)}
+.kpi-strip{display:grid;border-top:1px solid rgba(255,255,255,0.12)}
+.kpi-block{padding:22px 0 0;border-right:1px solid rgba(255,255,255,0.12)}
+.kpi-block:last-child{border-right:none}
+.kpi-block+.kpi-block{padding-left:30px}
+.kpi-big{font-family:var(--g);font-size:36px;font-weight:900;color:#fff;line-height:1;margin-bottom:5px}
+.kpi-sm{font-size:10px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.36)}
+.cs-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent)}
+.cs-body{background:var(--body-bg);position:relative}
+.cs-body::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle,rgba(42,110,63,0.07) 1px,transparent 1px),radial-gradient(circle,rgba(42,110,63,0.03) 1px,transparent 1px);background-size:28px 28px,72px 72px;background-position:0 0,14px 14px}
+.cs-content{max-width:960px;margin:0 auto;padding:0 72px;position:relative;z-index:1}
+.cs-section{padding:60px 0;border-bottom:1px solid rgba(42,110,63,0.1)}
+.cs-section:last-child{border-bottom:none}
+.sec-label{display:none}
+.cs-content h2{font-family:var(--g);font-size:clamp(22px,3.2vw,36px);font-weight:800;line-height:1.15;letter-spacing:-0.025em;margin-bottom:18px;color:var(--navy);padding-left:14px;border-left:4px solid var(--green)}
+.cs-content p{font-size:15px;color:#334155;line-height:1.85;margin-bottom:14px;font-weight:400}
+.cs-content p strong{font-weight:700;color:var(--navy)}
+.cs-content p:last-child{margin-bottom:0}
+.ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.ov-card{background:#fff;border:1px solid rgba(42,110,63,0.12);border-radius:12px;padding:18px 20px;box-shadow:0 2px 10px rgba(42,110,63,0.05)}
+.ov-lbl{font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--green);margin-bottom:5px}
+.ov-val{font-family:var(--g);font-size:15px;font-weight:700;color:var(--navy);line-height:1.3}
+.ch-list{margin-top:24px;display:flex;flex-direction:column;gap:9px}
+.ch-item{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;background:#fff;border:1px solid rgba(42,110,63,0.1);border-radius:10px;border-left:3px solid var(--green)}
+.ch-icon{width:24px;height:24px;min-width:24px;border-radius:50%;background:var(--green-pale);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--green);flex-shrink:0;margin-top:2px}
+.ch-txt{font-size:14px;color:#334155;line-height:1.7;margin:0;font-weight:400}
+.ch-txt strong{font-weight:700;color:var(--navy)}
+.exec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}
+.exec-card{background:#fff;border:1px solid rgba(42,110,63,0.1);border-radius:12px;padding:20px 18px;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(42,110,63,0.05)}
+.exec-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--green-neon))}
+.exec-step{font-size:9px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--green);margin-bottom:7px}
+.exec-title{font-family:var(--g);font-size:14px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.exec-desc{font-size:12px;color:var(--muted);line-height:1.65;margin:0;font-weight:400}
+.results-bar{background:var(--navy);border-radius:18px;display:grid;margin-top:24px;overflow:hidden;box-shadow:0 8px 36px rgba(15,22,41,0.18)}
+.res-item{padding:32px 24px;border-right:1px solid var(--rule-dark);text-align:center}
+.res-item:last-child{border-right:none}
+.res-num{font-family:var(--g);font-size:40px;font-weight:900;line-height:1;margin-bottom:6px;color:#fff}
+.res-lbl{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.32)}
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.chart-box{background:#fff;border:1px solid rgba(42,110,63,0.1);border-radius:14px;padding:22px 20px;box-shadow:0 2px 12px rgba(42,110,63,0.06)}
+.chart-lbl{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.chart-wrap{position:relative;height:185px}
+.result-callout{background:var(--green-ultra);border:1px solid rgba(42,110,63,0.2);border-radius:14px;padding:24px 28px;margin-top:18px;display:flex;gap:16px;align-items:flex-start}
+.rc-icon{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green-neon));display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;color:#fff}
+.rc-h{font-family:var(--g);font-size:16px;font-weight:700;color:var(--green);margin-bottom:5px}
+.rc-p{font-size:13px;color:#334155;margin:0;line-height:1.75;font-weight:400}
+.ins-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.ins-card{background:#fff;border:1px solid rgba(42,110,63,0.1);border-radius:12px;padding:22px 20px;box-shadow:0 2px 8px rgba(42,110,63,0.05)}
+.ins-n{font-family:var(--g);font-size:46px;font-weight:900;-webkit-text-stroke:2px var(--green);color:transparent;line-height:1;margin-bottom:8px}
+.ins-h{font-family:var(--g);font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.ins-t{font-size:13px;color:var(--muted);line-height:1.7;margin:0;font-weight:400}
+.quote-block{background:var(--navy);border-radius:18px;padding:44px 48px;margin-top:24px;position:relative;overflow:hidden;box-shadow:0 8px 36px rgba(15,22,41,0.12)}
+.quote-block::before{content:'"';position:absolute;top:10px;left:22px;font-family:var(--g);font-size:140px;font-weight:900;color:var(--green-neon);opacity:0.07;line-height:1;pointer-events:none}
+.q-full{font-size:clamp(14px,1.8vw,19px);font-weight:300;font-style:italic;color:rgba(255,255,255,0.82);line-height:1.7;margin-bottom:22px;position:relative;z-index:1}
+.q-by{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--green-neon);display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.q-by::before{content:'';width:18px;height:1px;background:var(--green-neon)}
+.applies-box{background:var(--green-ultra);border:1px solid rgba(42,110,63,0.15);border-radius:14px;padding:26px 30px;margin-top:18px}
+.applies-box h4{font-family:var(--g);font-size:13px;font-weight:700;color:var(--green);margin-bottom:14px;display:flex;align-items:center;gap:7px}
+.applies-box h4::before{content:'✓';color:var(--green);font-weight:900}
+.applies-box ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.applies-box li{font-size:13px;color:#334155;display:flex;align-items:flex-start;gap:9px;font-weight:400;line-height:1.6}
+.applies-box li::before{content:'→';color:var(--green);font-weight:700;flex-shrink:0}
+
+/* Responsive */
+@media(max-width:960px){
+  .hero-index,.grid-section,.cta-band,footer,.stats-strip{padding-left:24px;padding-right:24px}
+  .cs-hero,.cs-content{padding-left:24px;padding-right:24px}
+  .case-grid{grid-template-columns:1fr}
+  .chart-row,.exec-grid,.ins-grid,.ov-grid{grid-template-columns:1fr}
+  .results-bar{grid-template-columns:1fr 1fr!important}
+  .res-item{border-right:none;border-bottom:1px solid var(--rule-dark);padding-bottom:20px}
+  .res-item:last-child{border-bottom:none}
+  .hero-stats{flex-wrap:wrap;gap:20px}
+  .hstat{border-right:none;padding-right:0;margin-right:0}
+  .kpi-strip{grid-template-columns:1fr 1fr!important}
+  .kpi-block{border-right:none;padding-left:0!important}
+  .stats-inner{grid-template-columns:1fr 1fr}
+  footer{flex-direction:column;gap:10px;text-align:center}
+  .quote-block{padding:32px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- PARTICLE CANVAS — light green particles on body bg -->
+<canvas id="particles" style="position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.35"></canvas>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo" onclick="showHome()">
+    <div class="nav-badge">U</div>
+    <div>
+      <div class="nav-brand">UpSwing Digital</div>
+      <div class="nav-dept">Influencer Marketing</div>
+    </div>
+  </div>
+  <div class="nav-r" id="nav-r">
+    <span style="font-size:10px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.3)">10 Case Studies</span>
+  </div>
+</nav>
+
+<!-- ════════════════════════
+     HOME PAGE
+════════════════════════ -->
+<div id="home" class="page active">
+
+<!-- HERO - dark navy -->
+<div class="hero-index">
+  <div class="hero-mesh"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">UpSwing Digital — Influencer Marketing Department</div>
+    <h1 class="hero-h1">
+      <span class="l1">Creators at Scale.</span>
+      <span class="l2">Results on Record.</span>
+      <span class="l3">13.1M Views · 1,000 Creators · ₹0.05 CPV · 10 Documented Campaigns Across 6 Industries</span>
+    </h1>
+    <p class="hero-sub">We don't just run influencer campaigns — we engineer creator ecosystems that drive footfall, build brands, and crack new markets. From 40-creator concert activations in 3 hours to 1,000-influencer festive domination across Kerala.</p>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-v">13.1M<span style="font-size:0.6em;font-family:var(--p);font-weight:400">+</span></div><div class="hstat-l">Views — Single Campaign</div></div>
+      <div class="hstat"><div class="hstat-v">1,000</div><div class="hstat-l">Creators Activated at Once</div></div>
+      <div class="hstat"><div class="hstat-v">₹0.05</div><div class="hstat-l">Lowest CPV Achieved</div></div>
+      <div class="hstat"><div class="hstat-v">3 hrs</div><div class="hstat-l">Fastest Campaign Live</div></div>
+      <div class="hstat"><div class="hstat-v">14/14</div><div class="hstat-l">Kerala Districts — Zero Gaps</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CLIENT LOGO MARQUEE -->
+<div class="marquee-outer">
+  <div class="marquee-track">
+    <div class="mlogo"><div class="mlogo-icon">💄</div><div class="mlogo-name">Faces Canada</div><div class="mlogo-tag">Beauty</div></div>
+    <div class="mlogo"><div class="mlogo-icon">📱</div><div class="mlogo-name">OPPO Kerala</div><div class="mlogo-tag">Tech</div></div>
+    <div class="mlogo"><div class="mlogo-icon">💋</div><div class="mlogo-name">Purplle</div><div class="mlogo-tag">Beauty</div></div>
+    <div class="mlogo"><div class="mlogo-icon">🌿</div><div class="mlogo-name">Alps Goodness</div><div class="mlogo-tag">Personal Care</div></div>
+    <div class="mlogo"><div class="mlogo-icon">🎵</div><div class="mlogo-name">Bacardi</div><div class="mlogo-tag">Events</div></div>
+    <div class="mlogo"><div class="mlogo-icon">🌾</div><div class="mlogo-name">Quaker Oats</div><div class="mlogo-tag">PepsiCo</div></div>
+    <div class="mlogo"><div class="mlogo-icon">✂️</div><div class="mlogo-name">Page 3 Salon</div><div class="mlogo-tag">Luxury</div></div>
+    <div class="mlogo"><div class="mlogo-icon">🏥</div><div class="mlogo-name">Neo Derma</div><div class="mlogo-tag">Healthcare</div></div>
+    <div class="mlogo"><div class="mlogo-icon">🌴</div><div class="mlogo-name">Ashtamudi</div><div class="mlogo-tag">Lifestyle</div></div>
+    <div class="mlogo"><div class="mlogo-icon">👗</div><div class="mlogo-name">Hashboosh</div><div class="mlogo-tag">Fashion</div></div>
+    <div class="mlogo"><div class="mlogo-icon">💄</div><div class="mlogo-name">Faces Canada</div><div class="mlogo-tag">Beauty</div></div>
+    <div class="mlogo"><div class="mlogo-icon">📱</div><div class="mlogo-name">OPPO Kerala</div><div class="mlogo-tag">Tech</div></div>
+    <div class="mlogo"><div class="mlogo-icon">💋</div><div class="mlogo-name">Purplle</div><div class="mlogo-tag">Beauty</div></div>
+    <div class="mlogo"><div class="mlogo-icon">🌿</div><div class="mlogo-name">Alps Goodness</div><div class="mlogo-tag">Personal Care</div></div>
+    <div class="mlogo"><div class="mlogo-icon">🎵</div><div class="mlogo-name">Bacardi</div><div class="mlogo-tag">Events</div></div>
+    <div class="mlogo"><div class="mlogo-icon">🌾</div><div class="mlogo-name">Quaker Oats</div><div class="mlogo-tag">PepsiCo</div></div>
+    <div class="mlogo"><div class="mlogo-icon">✂️</div><div class="mlogo-name">Page 3 Salon</div><div class="mlogo-tag">Luxury</div></div>
+    <div class="mlogo"><div class="mlogo-icon">🏥</div><div class="mlogo-name">Neo Derma</div><div class="mlogo-tag">Healthcare</div></div>
+    <div class="mlogo"><div class="mlogo-icon">🌴</div><div class="mlogo-name">Ashtamudi</div><div class="mlogo-tag">Lifestyle</div></div>
+    <div class="mlogo"><div class="mlogo-icon">👗</div><div class="mlogo-name">Hashboosh</div><div class="mlogo-tag">Fashion</div></div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <div class="ticker-item">13.1M Views — OPPO F31 Kerala<span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">₹0.05 CPV — Alps Goodness Gender Expansion<span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">1,000 Creators Simultaneously — Quaker Oats Onam<span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">40 Creators in 3 Hours at ₹0 — Bacardi Concert<span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">14/14 Kerala Districts — Zero Coverage Gaps<span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">₹0.08 CPV — Hashboosh Tamil Nadu Market Entry<span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">5 States · 12 Months · Zero Gaps — Purplle Always-On<span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">Dubai Expansion — Ashtamudi Cross-Border Campaign<span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">13.1M Views — OPPO F31 Kerala<span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">₹0.05 CPV — Alps Goodness Gender Expansion<span class="ticker-sep">◆</span></div>
+    <div class="ticker-item">1,000 Creators Simultaneously — Quaker Oats Onam<span class="ticker-sep">◆</span></div>
+  </div>
+</div>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="ss-item"><div class="ss-num">10</div><div class="ss-lbl">Campaigns Documented</div></div>
+    <div class="ss-item"><div class="ss-num">13.1<span>M+</span></div><div class="ss-lbl">Views — Single Campaign</div></div>
+    <div class="ss-item"><div class="ss-num">1,000</div><div class="ss-lbl">Creators in One Activation</div></div>
+    <div class="ss-item"><div class="ss-num">6<span>+</span></div><div class="ss-lbl">Industries Delivered</div></div>
+    <div class="ss-item"><div class="ss-num">₹0.05</div><div class="ss-lbl">Lowest CPV Achieved</div></div>
+  </div>
+</div>
+
+<!-- CASE STUDY GRID — 3 cols, uniform, dense -->
+<div class="body-bg">
+<div class="grid-section">
+  <div class="grid-hdr reveal">
+    <h2>10 Campaigns.<br><em>10 Proof Points.</em></h2>
+  </div>
+  <p class="grid-sub reveal">Click any campaign to read the full strategy, metrics, charts, and results.</p>
+
+  <div class="case-grid">
+
+    <!-- 01 Faces Canada -->
+    <div class="ccard reveal" onclick="go('faces')">
+      <div class="ccard-accent"></div>
+      <div class="ccard-head"><div class="ccard-cat">Beauty · Hyperlocal · South India</div><div class="ccard-idx">01</div></div>
+      <div class="ccard-body">
+        <div class="ccard-brand">Faces Canada</div>
+        <div class="ccard-title">Hyperlocal Store Footfall Across 4 South Indian States — Monthly, Every Month</div>
+        <div class="ccard-hook">Built a recurring influencer engine that delivered ~300 store visits per month across 65+ stores — zero missed months, zero ramp-up time.</div>
+        <div class="ccard-kpis">
+          <div class="kpi-item"><div class="kpi-v">~300</div><div class="kpi-l">Monthly Store Visits</div></div>
+          <div class="kpi-item"><div class="kpi-v">65<span class="ku">+</span></div><div class="kpi-l">Stores Covered</div></div>
+          <div class="kpi-item"><div class="kpi-v">4</div><div class="kpi-l">States Activated</div></div>
+          <div class="kpi-item"><div class="kpi-v">12<span class="ku">×</span></div><div class="kpi-l">Monthly Cadence</div></div>
+        </div>
+      </div>
+      <div class="ccard-proof">
+        <div class="proof-label">What This Delivered</div>
+        <div class="proof-items">
+          <div class="proof-item">Zero coverage gaps — 12 consecutive months of uninterrupted activation</div>
+          <div class="proof-item">Barter creator approval rates improved significantly as the roster matured</div>
+          <div class="proof-item">Kerala · Karnataka · Tamil Nadu · Telangana — all 4 states running simultaneously</div>
+          <div class="proof-item">Self-sustaining local creator pipeline — no restart overhead every month</div>
+        </div>
+      </div>
+      <div class="ccard-footer">
+        <div class="ccard-arrow">View Full Case Study <svg viewBox="0 0 16 16"><polyline points="6 12 10 8 6 4"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 02 OPPO -->
+    <div class="ccard reveal" onclick="go('oppo')">
+      <div class="ccard-accent"></div>
+      <div class="ccard-head"><div class="ccard-cat">Tech · Product Launch · Kerala</div><div class="ccard-idx">02</div></div>
+      <div class="ccard-body">
+        <div class="ccard-brand">OPPO Kerala</div>
+        <div class="ccard-title">13.1M Views — Three-Tier Strategy, 14 Districts, Complete Kerala Takeover</div>
+        <div class="ccard-hook">32 creators across all 14 Kerala districts. ₹0.06 CPV. Multiple individual videos crossed 1M+ views independently.</div>
+        <div class="ccard-kpis">
+          <div class="kpi-item"><div class="kpi-v">13.1<span class="ku">M+</span></div><div class="kpi-l">Total Views</div></div>
+          <div class="kpi-item"><div class="kpi-v">₹0.06</div><div class="kpi-l">Cost Per View</div></div>
+          <div class="kpi-item"><div class="kpi-v">32</div><div class="kpi-l">Creators Activated</div></div>
+          <div class="kpi-item"><div class="kpi-v">14<span class="ku">/14</span></div><div class="kpi-l">Districts Covered</div></div>
+        </div>
+      </div>
+      <div class="ccard-proof">
+        <div class="proof-label">What This Delivered</div>
+        <div class="proof-items">
+          <div class="proof-item">All 14 Kerala districts covered — zero blank spots on the map</div>
+          <div class="proof-item">Multiple videos independently crossed 1M+ views — not just aggregate reach</div>
+          <div class="proof-item">₹0.06 CPV at full launch scale — exceptionally rare for a new product</div>
+          <div class="proof-item">Pre-launch, launch-day, and post-launch phases all executed with different creator tiers</div>
+        </div>
+      </div>
+      <div class="ccard-footer">
+        <div class="ccard-arrow">View Full Case Study <svg viewBox="0 0 16 16"><polyline points="6 12 10 8 6 4"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 03 Purplle -->
+    <div class="ccard reveal" onclick="go('purplle')">
+      <div class="ccard-accent"></div>
+      <div class="ccard-head"><div class="ccard-cat">Beauty · Always-On · Multi-State</div><div class="ccard-idx">03</div></div>
+      <div class="ccard-body">
+        <div class="ccard-brand">Purplle</div>
+        <div class="ccard-title">365 Days On — 5 States, Zero Gaps, 35+ Creators for Kerala Christmas in One Push</div>
+        <div class="ccard-hook">Uninterrupted influencer presence across 5+ states for 12 full months. Kerala Christmas: 35+ creators across all 14 districts simultaneously.</div>
+        <div class="ccard-kpis">
+          <div class="kpi-item"><div class="kpi-v">35<span class="ku">+</span></div><div class="kpi-l">KL Christmas Creators</div></div>
+          <div class="kpi-item"><div class="kpi-v">12</div><div class="kpi-l">Months Active</div></div>
+          <div class="kpi-item"><div class="kpi-v">5<span class="ku">+</span></div><div class="kpi-l">States Covered</div></div>
+          <div class="kpi-item"><div class="kpi-v">0</div><div class="kpi-l">Campaign Gaps</div></div>
+        </div>
+      </div>
+      <div class="ccard-proof">
+        <div class="proof-label">What This Delivered</div>
+        <div class="proof-items">
+          <div class="proof-item">Continuous presence — not one dark day across the full 12 months</div>
+          <div class="proof-item">Seasonal bursts in Delhi, West Bengal & Odisha without dropping South India</div>
+          <div class="proof-item">Kerala Christmas: 35+ creators published simultaneously across all 14 districts</div>
+          <div class="proof-item">Year-round creator roster maintained — no monthly recruitment overhead</div>
+        </div>
+      </div>
+      <div class="ccard-footer">
+        <div class="ccard-arrow">View Full Case Study <svg viewBox="0 0 16 16"><polyline points="6 12 10 8 6 4"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 04 Alps Goodness -->
+    <div class="ccard reveal" onclick="go('alps')">
+      <div class="ccard-accent"></div>
+      <div class="ccard-head"><div class="ccard-cat">Personal Care · Gender Expansion</div><div class="ccard-idx">04</div></div>
+      <div class="ccard-body">
+        <div class="ccard-brand">Alps Goodness</div>
+        <div class="ccard-title">Women's Brand Cracks Male Grooming at ₹0.05 CPV — Without Losing Its Female Base</div>
+        <div class="ccard-hook">13 male micro-creators. Real everyday grooming routines. Measurable male user adoption across Kerala — at one of the most efficient CPVs recorded.</div>
+        <div class="ccard-kpis">
+          <div class="kpi-item"><div class="kpi-v">₹0.05</div><div class="kpi-l">Cost Per View</div></div>
+          <div class="kpi-item"><div class="kpi-v">13</div><div class="kpi-l">Male Micro Creators</div></div>
+          <div class="kpi-item"><div class="kpi-v">↑↑</div><div class="kpi-l">Male Adoption</div></div>
+          <div class="kpi-item"><div class="kpi-v">0<span class="ku">%</span></div><div class="kpi-l">Female Base Erosion</div></div>
+        </div>
+      </div>
+      <div class="ccard-proof">
+        <div class="proof-label">What This Delivered</div>
+        <div class="proof-items">
+          <div class="proof-item">₹0.05 CPV — 5× below industry average for personal care gender campaigns</div>
+          <div class="proof-item">Measurable male purchase uplift tracked district-by-district across Kerala</div>
+          <div class="proof-item">Brand recall established in male grooming with zero dilution of female equity</div>
+          <div class="proof-item">Authentic content — real routines, not scripted — drove genuine audience trust</div>
+        </div>
+      </div>
+      <div class="ccard-footer">
+        <div class="ccard-arrow">View Full Case Study <svg viewBox="0 0 16 16"><polyline points="6 12 10 8 6 4"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 05 Bacardi -->
+    <div class="ccard reveal" onclick="go('bacardi')">
+      <div class="ccard-accent"></div>
+      <div class="ccard-head"><div class="ccard-cat">Events · Concert · Barter Model</div><div class="ccard-idx">05</div></div>
+      <div class="ccard-body">
+        <div class="ccard-brand">Bacardi — Prateek Kuhad Concert</div>
+        <div class="ccard-title">40 Creators. 3 Hours. ₹0 Budget. Concert Sold Out That Night.</div>
+        <div class="ccard-hook">Days to go. No paid budget. Fan-pit tickets and Bacardi hampers as barter. 40 creators onboarded, briefed, and live in under 3 hours.</div>
+        <div class="ccard-kpis">
+          <div class="kpi-item"><div class="kpi-v">40</div><div class="kpi-l">Creators Activated</div></div>
+          <div class="kpi-item"><div class="kpi-v">3 hrs</div><div class="kpi-l">Total Turnaround</div></div>
+          <div class="kpi-item"><div class="kpi-v">₹0</div><div class="kpi-l">Paid Budget Spent</div></div>
+          <div class="kpi-item"><div class="kpi-v">🔥</div><div class="kpi-l">Concert Sold Out</div></div>
+        </div>
+      </div>
+      <div class="ccard-proof">
+        <div class="proof-label">What This Delivered</div>
+        <div class="proof-items">
+          <div class="proof-item">40 creators fully briefed, accepted, and live — in under 3 hours flat</div>
+          <div class="proof-item">100% barter model — zero paid budget across the entire activation</div>
+          <div class="proof-item">Concert sold out driven by real-time Instagram Stories on the night</div>
+          <div class="proof-item">Events-specialist creator list built — future activations now near-instant</div>
+        </div>
+      </div>
+      <div class="ccard-footer">
+        <div class="ccard-arrow">View Full Case Study <svg viewBox="0 0 16 16"><polyline points="6 12 10 8 6 4"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 06 Quaker Oats -->
+    <div class="ccard reveal" onclick="go('quaker')">
+      <div class="ccard-accent"></div>
+      <div class="ccard-head"><div class="ccard-cat">FMCG · Onam · Kerala</div><div class="ccard-idx">06</div></div>
+      <div class="ccard-body">
+        <div class="ccard-brand">PepsiCo — Quaker Oats</div>
+        <div class="ccard-title">1,000 Influencers. 14 Districts. Onam's Most Talked-About Brand.</div>
+        <div class="ccard-hook">The most cluttered advertising window in South India. 1,000 creators deployed simultaneously. Every household in Kerala encountered the brand from someone they trust personally.</div>
+        <div class="ccard-kpis">
+          <div class="kpi-item"><div class="kpi-v">1,000</div><div class="kpi-l">Influencers Deployed</div></div>
+          <div class="kpi-item"><div class="kpi-v">14</div><div class="kpi-l">Kerala Districts</div></div>
+          <div class="kpi-item"><div class="kpi-v">#1</div><div class="kpi-l">Festive Brand Recall</div></div>
+          <div class="kpi-item"><div class="kpi-v">↑↑</div><div class="kpi-l">Onam Sales Uplift</div></div>
+        </div>
+      </div>
+      <div class="ccard-proof">
+        <div class="proof-label">What This Delivered</div>
+        <div class="proof-items">
+          <div class="proof-item">#1 festive brand recall during Onam — the most competitive window in South India</div>
+          <div class="proof-item">Simultaneous publish across all 1,000 creators — maximum feed saturation in one moment</div>
+          <div class="proof-item">Measurable Onam sales uplift tracked state by state across South India</div>
+          <div class="proof-item">Quaker Oats became part of Onam — not just another advertiser in the feed</div>
+        </div>
+      </div>
+      <div class="ccard-footer">
+        <div class="ccard-arrow">View Full Case Study <svg viewBox="0 0 16 16"><polyline points="6 12 10 8 6 4"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 07 Page 3 Salon -->
+    <div class="ccard reveal" onclick="go('page3')">
+      <div class="ccard-accent"></div>
+      <div class="ccard-head"><div class="ccard-cat">Luxury · Lifestyle · Premium Positioning</div><div class="ccard-idx">07</div></div>
+      <div class="ccard-body">
+        <div class="ccard-brand">Page 3 Salon</div>
+        <div class="ccard-title">50 Premium Influencers + Celebrity = Kerala's Most Aspirational Salon Brand</div>
+        <div class="ccard-hook">From market entrant to Kerala's #1 luxury salon — through celebrity association, aspirational content, and premium lifestyle influencer storytelling.</div>
+        <div class="ccard-kpis">
+          <div class="kpi-item"><div class="kpi-v">50</div><div class="kpi-l">Premium Influencers</div></div>
+          <div class="kpi-item"><div class="kpi-v">Celeb</div><div class="kpi-l">Integration Done</div></div>
+          <div class="kpi-item"><div class="kpi-v">#1</div><div class="kpi-l">Luxury Recall — Kerala</div></div>
+          <div class="kpi-item"><div class="kpi-v">↑↑</div><div class="kpi-l">Premium Footfall</div></div>
+        </div>
+      </div>
+      <div class="ccard-proof">
+        <div class="proof-label">What This Delivered</div>
+        <div class="proof-items">
+          <div class="proof-item">Page 3 positioned as Kerala's most aspirational luxury salon brand</div>
+          <div class="proof-item">Celebrity integration achieved — top-tier credibility and brand aspiration established</div>
+          <div class="proof-item">Measurable uplift in premium footfall — high-value clients walking in post-campaign</div>
+          <div class="proof-item">Brand recall built to outlast the campaign — sustained luxury positioning in Kerala</div>
+        </div>
+      </div>
+      <div class="ccard-footer">
+        <div class="ccard-arrow">View Full Case Study <svg viewBox="0 0 16 16"><polyline points="6 12 10 8 6 4"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 08 Neo Derma -->
+    <div class="ccard reveal" onclick="go('neo')">
+      <div class="ccard-accent"></div>
+      <div class="ccard-head"><div class="ccard-cat">Skincare · Healthcare · Trust Building</div><div class="ccard-idx">08</div></div>
+      <div class="ccard-body">
+        <div class="ccard-brand">Neo Derma</div>
+        <div class="ccard-title">From Unknown to Trusted — Real Patient Stories That Built a Clinic's Credibility</div>
+        <div class="ccard-hook">Zero brand equity at launch. Top 3 local search by campaign end. Real patient journeys turned a new clinic into a trusted local name — in one campaign cycle.</div>
+        <div class="ccard-kpis">
+          <div class="kpi-item"><div class="kpi-v">↑↑</div><div class="kpi-l">Inquiries & Walk-ins</div></div>
+          <div class="kpi-item"><div class="kpi-v">Top 3</div><div class="kpi-l">Local Search</div></div>
+          <div class="kpi-item"><div class="kpi-v">0→</div><div class="kpi-l">Brand Equity Built</div></div>
+          <div class="kpi-item"><div class="kpi-v">Local</div><div class="kpi-l">Creator Network</div></div>
+        </div>
+      </div>
+      <div class="ccard-proof">
+        <div class="proof-label">What This Delivered</div>
+        <div class="proof-items">
+          <div class="proof-item">Significant uplift in clinic inquiries and in-person walk-ins from creator content</div>
+          <div class="proof-item">Top 3 local search visibility — organic discovery improved alongside awareness</div>
+          <div class="proof-item">Hyperlocal brand recognition in Neo Derma's specific target catchment areas</div>
+          <div class="proof-item">Zero equity → trusted local skincare destination in one campaign cycle</div>
+        </div>
+      </div>
+      <div class="ccard-footer">
+        <div class="ccard-arrow">View Full Case Study <svg viewBox="0 0 16 16"><polyline points="6 12 10 8 6 4"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 09 Ashtamudi -->
+    <div class="ccard reveal" onclick="go('ashtamudi')">
+      <div class="ccard-accent"></div>
+      <div class="ccard-head"><div class="ccard-cat">Lifestyle · International · Cross-Border</div><div class="ccard-idx">09</div></div>
+      <div class="ccard-body">
+        <div class="ccard-brand">Ashtamudi</div>
+        <div class="ccard-title">Kerala to Dubai — The First Regional Kerala Brand to Run a True Two-Market Campaign</div>
+        <div class="ccard-hook">Simultaneous campaigns in Kerala and Dubai. Cultural authenticity preserved in both markets. One brand, two conversations, one coordinated moment.</div>
+        <div class="ccard-kpis">
+          <div class="kpi-item"><div class="kpi-v">2</div><div class="kpi-l">Markets Simultaneously</div></div>
+          <div class="kpi-item"><div class="kpi-v">Dubai</div><div class="kpi-l">International Presence</div></div>
+          <div class="kpi-item"><div class="kpi-v">↑</div><div class="kpi-l">Global Brand Visibility</div></div>
+          <div class="kpi-item"><div class="kpi-v">100<span class="ku">%</span></div><div class="kpi-l">Cultural Authenticity</div></div>
+        </div>
+      </div>
+      <div class="ccard-proof">
+        <div class="proof-label">What This Delivered</div>
+        <div class="proof-items">
+          <div class="proof-item">Simultaneous campaigns in Kerala and Dubai — one unified brand moment across two markets</div>
+          <div class="proof-item">Strong recall among Kerala diaspora and new lifestyle audiences in Dubai</div>
+          <div class="proof-item">Global brand positioning achieved — Ashtamudi now positioned internationally</div>
+          <div class="proof-item">Cultural authenticity fully maintained in both markets — zero brand dilution</div>
+        </div>
+      </div>
+      <div class="ccard-footer">
+        <div class="ccard-arrow">View Full Case Study <svg viewBox="0 0 16 16"><polyline points="6 12 10 8 6 4"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 10 Hashboosh -->
+    <div class="ccard reveal" onclick="go('hash')">
+      <div class="ccard-accent"></div>
+      <div class="ccard-head"><div class="ccard-cat">Fashion · Cross-State · Pongal</div><div class="ccard-idx">10</div></div>
+      <div class="ccard-body">
+        <div class="ccard-brand">Hashboosh</div>
+        <div class="ccard-title">Kerala Fashion Brand Enters Tamil Nadu at ₹0.08 CPV — From Zero Awareness to Real Sales</div>
+        <div class="ccard-hook">7 native Tamil Nadu micro-creators. Pongal-themed fashion content in Tamil. Felt local because it was local. Real TN sales growth from a market that didn't know them.</div>
+        <div class="ccard-kpis">
+          <div class="kpi-item"><div class="kpi-v">₹0.08</div><div class="kpi-l">Cost Per View</div></div>
+          <div class="kpi-item"><div class="kpi-v">7</div><div class="kpi-l">TN Native Creators</div></div>
+          <div class="kpi-item"><div class="kpi-v">Multi</div><div class="kpi-l">TN Cities Covered</div></div>
+          <div class="kpi-item"><div class="kpi-v">↑</div><div class="kpi-l">TN Sales Growth</div></div>
+        </div>
+      </div>
+      <div class="ccard-proof">
+        <div class="proof-label">What This Delivered</div>
+        <div class="proof-items">
+          <div class="proof-item">₹0.08 CPV entering a market with zero prior brand awareness — new market entry benchmark</div>
+          <div class="proof-item">Measurable Tamil Nadu sales growth — real conversions, not just awareness</div>
+          <div class="proof-item">7 native creators delivered fully authentic Pongal content — felt local because it was</div>
+          <div class="proof-item">Foundation laid to scale the Tamil Nadu playbook — multi-city presence established</div>
+        </div>
+      </div>
+      <div class="ccard-footer">
+        <div class="ccard-arrow">View Full Case Study <svg viewBox="0 0 16 16"><polyline points="6 12 10 8 6 4"/></svg></div>
+      </div>
+    </div>
+
+  </div><!-- /case-grid -->
+</div><!-- /grid-section -->
+</div><!-- /body-bg -->
+
+<!-- ROLLING QUOTES -->
+<div class="quote-strip">
+  <div class="qtrack">
+    <div class="qitem"><p class="q-text">"A reliable, recurring footfall machine built across 4 states — no ramp-up time, no missed months."</p><div class="q-attr">Faces Canada — South India</div></div>
+    <div class="qitem"><p class="q-text">"13.1M+ views at ₹0.06 CPV — complete Kerala digital dominance, every district, every tier, every phase."</p><div class="q-attr">OPPO F31 Launch</div></div>
+    <div class="qitem"><p class="q-text">"40 creators. 3 hours. ₹0. Sold out. The pre-built network is the asset."</p><div class="q-attr">Bacardi Concert Activation</div></div>
+    <div class="qitem"><p class="q-text">"1,000 trusted voices, one moment, the most competitive festive window in South India — owned completely."</p><div class="q-attr">Quaker Oats Onam</div></div>
+    <div class="qitem"><p class="q-text">"A women's brand cracked male grooming at ₹0.05 CPV — without losing a single point of its female base."</p><div class="q-attr">Alps Goodness</div></div>
+    <div class="qitem"><p class="q-text">"Zero equity at launch. Trusted local brand by the end. Real patient stories did what no ad campaign could."</p><div class="q-attr">Neo Derma</div></div>
+    <div class="qitem"><p class="q-text">"Entered Tamil Nadu as a brand that belonged — not an outsider. ₹0.08 CPV, real sales, zero paid media."</p><div class="q-attr">Hashboosh Pongal</div></div>
+    <div class="qitem"><p class="q-text">"A reliable, recurring footfall machine built across 4 states — no ramp-up time, no missed months."</p><div class="q-attr">Faces Canada — South India</div></div>
+    <div class="qitem"><p class="q-text">"13.1M+ views at ₹0.06 CPV — complete Kerala digital dominance, every district, every tier, every phase."</p><div class="q-attr">OPPO F31 Launch</div></div>
+    <div class="qitem"><p class="q-text">"40 creators. 3 hours. ₹0. Sold out. The pre-built network is the asset."</p><div class="q-attr">Bacardi Concert Activation</div></div>
+  </div>
+</div>
+
+<div class="cta-band">
+  <h2>Ready to Build<br>Your <em>Influencer Engine?</em></h2>
+  <p>10 proven campaigns. Every industry. Every scale. Let's engineer yours.</p>
+  <div class="cta-pills">
+    <div class="cta-pill"><span class="dot"></span>Pre-built creator networks across South India</div>
+    <div class="cta-pill"><span class="dot"></span>Campaigns live in 72 hours</div>
+    <div class="cta-pill"><span class="dot"></span>Barter or paid — we do both</div>
+    <div class="cta-pill"><span class="dot"></span>CPV as low as ₹0.05</div>
+  </div>
+  <button class="cta-btn" onclick="alert('+91 93834 39199')">Start a Campaign →</button>
+</div>
+<footer>
+  <div class="fl">UpSwing Digital</div>
+  <div class="fr">Influencer Marketing Department &nbsp;|&nbsp; +91 93834 39199</div>
+</footer>
+</div><!-- /home -->
+
+<div id="cs-page" class="page">
+  <div class="prog"><div class="prog-bar" id="pb"></div></div>
+  <div id="cs-body"></div>
+  <div class="cta-band">
+    <h2>Scale This to<br><em>Your Brand.</em></h2>
+    <p>The same framework. Your industry. Your audience. Your results.</p>
+    <div class="cta-pills">
+      <div class="cta-pill"><span class="dot"></span>All industries covered</div>
+      <div class="cta-pill"><span class="dot"></span>Kerala to pan-India to global</div>
+      <div class="cta-pill"><span class="dot"></span>Barter to celebrity — every model</div>
+    </div>
+    <button class="cta-btn" onclick="alert('+91 93834 39199')">Let's Talk →</button>
+  </div>
+  <footer>
+    <div class="fl">UpSwing Digital</div>
+    <div class="fr">Influencer Marketing Department &nbsp;|&nbsp; +91 93834 39199</div>
+  </footer>
+</div>
+
+<script>
+// ═══════════════════════════════
+// PARTICLES
+// ═══════════════════════════════
+(function(){
+  const c=document.getElementById('particles');
+  if(!c)return;
+  const ctx=c.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=c.width=innerWidth;H=c.height=innerHeight}
+  resize();window.addEventListener('resize',resize);
+  const cols=['#27773E','#3EA55A','#48C96A','#1A2240','#2A6E3F'];
+  for(let i=0;i<70;i++)pts.push({x:Math.random()*1920,y:Math.random()*1080,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*2+.5,c:cols[Math.floor(Math.random()*cols.length)],a:Math.random()*.5+.1});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.c;ctx.globalAlpha=p.a;ctx.fill();
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+      if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+    });
+    ctx.globalAlpha=1;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ═══════════════════════════════
+// SCROLL REVEAL
+// ═══════════════════════════════
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})
+},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>revObs.observe(el));
+
+// ═══════════════════════════════
+// ANIMATED COUNTERS
+// ═══════════════════════════════
+function animateCounter(el,target,dur=1200){
+  let start=null,isFloat=String(target).includes('.');
+  const num=parseFloat(target);
+  function step(ts){
+    if(!start)start=ts;
+    const p=Math.min((ts-start)/dur,1);
+    const ease=1-Math.pow(1-p,3);
+    const cur=isFloat?(num*ease).toFixed(2):(Math.round(num*ease));
+    el.textContent=isFloat?'₹'+cur:cur.toLocaleString();
+    if(p<1)requestAnimationFrame(step);
+    else el.textContent=isFloat?'₹'+num:num.toLocaleString();
+  }
+  requestAnimationFrame(step);
+}
+const cntObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting&&!e.target.dataset.counted){
+      e.target.dataset.counted='1';
+      animateCounter(e.target,e.target.dataset.val);
+    }
+  })
+},{threshold:.5});
+
+// ═══════════════════════════════
+// PROGRESS BAR
+// ═══════════════════════════════
+window.addEventListener('scroll',()=>{
+  if(!document.getElementById('cs-page').classList.contains('active'))return;
+  const d=document.documentElement;
+  document.getElementById('pb').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';
+});
+
+// ═══════════════════════════════
+// CASE STUDY DATA
+// ═══════════════════════════════
+const chartInst={};
+function killCharts(){Object.values(chartInst).forEach(c=>c.destroy());Object.keys(chartInst).forEach(k=>delete chartInst[k])}
+
+// Color palettes per case
+const PALETTES={
+  faces:{a:'#3EA55A',b:'#48C96A',hero:'linear-gradient(135deg,#0F1629,#162440,#0F1629)'},
+  oppo:{a:'#48C96A',b:'#27773E',hero:'linear-gradient(135deg,#0A1020,#12183A,#0A1020)'},
+  purplle:{a:'#3EA55A',b:'#27773E',hero:'linear-gradient(135deg,#111C36,#1A2A4A,#0F1629)'},
+  alps:{a:'#48C96A',b:'#3EA55A',hero:'linear-gradient(135deg,#0D1C1A,#122828,#0F1629)'},
+  bacardi:{a:'#3EA55A',b:'#48C96A',hero:'linear-gradient(135deg,#1A2240,#0F1629,#152040)'},
+  quaker:{a:'#48C96A',b:'#27773E',hero:'linear-gradient(135deg,#0F1629,#1E2A4A,#0F1629)'},
+  page3:{a:'#3EA55A',b:'#48C96A',hero:'linear-gradient(135deg,#141E38,#1A2240,#0F1629)'},
+  neo:{a:'#27773E',b:'#3EA55A',hero:'linear-gradient(135deg,#0F1A18,#122A20,#0F1629)'},
+  ashtamudi:{a:'#48C96A',b:'#3EA55A',hero:'linear-gradient(135deg,#0A1820,#0F2028,#0F1629)'},
+  hash:{a:'#3EA55A',b:'#27773E',hero:'linear-gradient(135deg,#1A2240,#12243E,#0F1629)'},
+};
+
+const CS={
+faces:{
+  eye:'Case Study 01 — Beauty · Hyperlocal · South India',
+  title:'Driving Hyperlocal Store Footfall\nAcross South India Through a\n<em>Monthly Influencer Activation.</em>',
+  sub:'~300 monthly store visits driven across 65+ stores in 4 South Indian states — through a recurring, self-sustaining influencer machine that never missed a month.',
+  tags:['Faces Canada','South India','Hyperlocal','Beauty','Monthly Activation','Kerala · Karnataka · TN · Telangana'],
+  kpis:[{n:'~300',l:'Monthly Store Visits'},{n:'65+',l:'Stores Covered'},{n:'4',l:'States Activated'},{n:'12×',l:'Monthly Cadence'}],kpiCols:4,
+  pal:'faces',
+  sections:[
+    {lbl:'01 — Brand Overview',h2:'A Beauty Brand That Runs on Footfall.',p:['Faces Canada is one of India\'s leading cosmetics brands — known for bold colour cosmetics, skincare, and a strong offline retail presence across South India. Their growth engine runs through physical stores, which meant consistent monthly footfall wasn\'t optional. It was everything.'],
+    ov:[{l:'Brand',v:'Faces Canada'},{l:'Category',v:'Beauty & Cosmetics'},{l:'Coverage',v:'Kerala, Karnataka, Tamil Nadu, Telangana'},{l:'Campaign Type',v:'Recurring Monthly Hyperlocal Activation'}]},
+    {lbl:'02 — The Challenge',h2:'You Can\'t Drive Footfall\nWith Distant Creators.',
+    ch:[
+      {t:'Low barter approval rates',d:'Creator approval rates across all four South Indian states were consistently underperforming — most declined because they didn\'t know the stores personally.'},
+      {t:'Proximity problem',d:'Couldn\'t find creators with 15K+ followers close enough to specific store locations to drive genuine local traffic.'},
+      {t:'Missed monthly targets',d:'Campaign targets across Kerala, Karnataka, Tamil Nadu and Telangana were being missed every month without a reliable local pipeline.'},
+      {t:'No recurring system',d:'Every month started from scratch — no creator roster, no relationships, no momentum.'},
+    ]},
+    {lbl:'03 — The Strategy',h2:'Build the Network First.\nThen Run the Campaigns.',p:['Instead of hunting for creators remotely every month, we built a hyperlocal solution: hired local field teams in each city. They became our on-ground scouts and creator connectors — building a creator pipeline right next to each store. Monthly. Every month.'],
+    exec:[
+      {s:'Foundation',t:'Regional Creator Database',d:'Built a state-wise creator database mapped to specific store locations across all 4 states — not just city-level, but store-level proximity targeting.'},
+      {s:'Recruitment',t:'Monthly Scouting & Onboarding',d:'Continuous monthly scouting of creators with 15K+ followers in beauty and lifestyle within driving distance of each store.'},
+      {s:'Retention',t:'Long-Term Creator Relationships',d:'Built ongoing creator relationships for consistency — the same creators month-on-month meant higher approval rates and better content quality.'},
+      {s:'Execution',t:'Store-Level Campaign Tracking',d:'Every store activation tracked and optimised individually. Monthly performance data guided the next month\'s creator allocation and budget.'},
+    ]},
+    {lbl:'04 — Results',h2:'~300 Monthly Store Visits.\nZero Missed Months.',
+    rh:[{n:'~300',l:'Monthly Store Visits'},{n:'65+',l:'Stores Covered'},{n:'0',l:'Missed Months'},{n:'4',l:'States Active'}],rhC:4,
+    charts:[
+      {id:'fc1',title:'Monthly Visit Volume (Trajectory)',type:'line',data:{labels:['M1','M2','M3','M4','M5','M6','M7','M8','M9','M10','M11','M12'],datasets:[{data:[180,210,240,255,260,275,285,290,295,300,298,305],borderColor:'#48C96A',backgroundColor:'rgba(72,201,106,0.08)',borderWidth:2.5,pointRadius:3,pointBackgroundColor:'#48C96A',fill:true,tension:0.4,label:'Store Visits'}]}},
+      {id:'fc2',title:'State Coverage Split',type:'doughnut',data:{labels:['Kerala','Karnataka','Tamil Nadu','Telangana'],datasets:[{data:[35,28,22,15],backgroundColor:['#48C96A','#27773E','#1A2240','#3EA55A'],borderWidth:0,hoverOffset:6}]}},
+    ],
+    callout:{ico:'🏪',h:'Self-Sustaining Footfall Machine — Zero Ramp-Up Monthly',p:'By month 4, the creator roster was mature enough that each month required minimal new outboarding. The system ran itself — a true recurring influencer engine that delivered consistent results without the typical monthly restart.'}},
+    {lbl:'05 — What This Proves',h2:'',
+    ins:[
+      {n:'01',h:'Proximity is the Variable Most Agencies Ignore',t:'Driving footfall requires creators who are actually near the stores — not just in the same city. Store-level geographic targeting is the non-obvious insight that made this work.'},
+      {n:'02',h:'Recurring Beats One-Off, Always',t:'The creator roster matured month after month — approval rates improved, content quality went up, and footfall grew. The compounding value of recurring campaigns is exponential.'},
+      {n:'03',h:'Local Field Teams Are the Competitive Moat',t:'The ability to put people on the ground in every city to scout and build creator relationships is what no remote agency can replicate. Physical presence creates the pipeline.'},
+    ]}
+  ]
+},
+oppo:{
+  eye:'Case Study 02 — Tech · Product Launch · Kerala',
+  title:'13.1 Million Views.\nAll 14 Districts.\n<em>One Complete Kerala Takeover.</em>',
+  sub:'Three-tier influencer strategy across 32 creators — pre-launch, launch day, post-launch — ₹0.06 CPV, multiple videos hit 1M+ independently.',
+  tags:['OPPO Kerala','Tech Launch','Three-Tier Strategy','₹0.06 CPV','14 Districts','32 Creators'],
+  kpis:[{n:'13.1M+',l:'Total Views'},{n:'₹0.06',l:'Cost Per View'},{n:'32',l:'Creators'},{n:'1M+',l:'Views Per Video'}],kpiCols:4,
+  pal:'oppo',
+  sections:[
+    {lbl:'01 — Brand Overview',h2:'Complete Kerala Digital Dominance — Not Just Reach.',p:['OPPO is a global smartphone brand known for camera innovation and high-impact launches. For the OPPO F31, the brief was clear: dominate the Kerala digital landscape completely. Not just reach — own it.'],
+    ov:[{l:'Brand',v:'OPPO Kerala'},{l:'Campaign',v:'OPPO F31 Launch'},{l:'Coverage',v:'All 14 Kerala Districts'},{l:'Strategy',v:'Three-Tier Creator Stack'}]},
+    {lbl:'02 — The Challenge',h2:'14 Districts. Three Phases.\nEvery Tier. Zero Gaps.',
+    ch:[
+      {t:'Full Kerala coverage required',d:'All 14 districts needed to be activated simultaneously — a blank spot on the map meant a missed audience segment.'},
+      {t:'Three-phase complexity',d:'Pre-launch, launch day, and post-launch each required completely different content approaches, creator tiers, and messaging.'},
+      {t:'Multiple audience segments',d:'Tech enthusiasts, lifestyle audiences, AND nano-level local segments all needed to be reached with the same campaign.'},
+      {t:'Individual video performance',d:'Multiple videos needed to independently hit 1M+ views for the campaign to achieve true dominance rather than just aggregated reach.'},
+    ]},
+    {lbl:'03 — Strategy',h2:'Three Tiers. Three Phases.\nOne Complete Coverage Map.',p:['We built a three-tier creator stack — premium for authority, mid-tier for reach, nano for hyper-local district buzz — and mapped each tier to the appropriate launch phase. Every district had a creator. No blank spots.'],
+    exec:[
+      {s:'Phase 01',t:'Pre-Launch Teaser Campaign',d:'Premium tech and lifestyle creators introduced the F31 with authority content — teaser formats designed to build anticipation among tech-forward audiences across Kerala.'},
+      {s:'Phase 02',t:'Launch Day Simultaneous Blitz',d:'All three creator tiers published simultaneously on launch day — creating an unavoidable wave across every segment of the Kerala digital audience.'},
+      {s:'Phase 03',t:'Post-Launch Reviews & Storytelling',d:'Mid-tier and nano creators drove authentic reviews, unboxings, and real-world usage stories — maintaining momentum and driving conversion post-launch.'},
+      {s:'Mapping',t:'District-Level Creator Coverage',d:'Every single district had a dedicated creator — ensuring the campaign had genuine local presence, not just centralized reach scattered across Kerala.'},
+    ]},
+    {lbl:'04 — Results',h2:'13.1M Views.\n₹0.06 CPV.\nKerala Owned.',
+    rh:[{n:'13.1M+',l:'Total Views'},{n:'₹0.06',l:'CPV'},{n:'14/14',l:'Districts Covered'},{n:'1M+',l:'Multiple Videos'}],rhC:4,
+    charts:[
+      {id:'op1',title:'Views by Launch Phase (M)',type:'bar',data:{labels:['Pre-Launch','Launch Day','Post-Launch'],datasets:[{data:[3.2,6.8,3.1],backgroundColor:['#3EA55A','#48C96A','#27773E'],borderRadius:10,borderSkipped:false}]}},
+      {id:'op2',title:'Creator Tier Distribution',type:'doughnut',data:{labels:['Premium','Mid-Tier','Nano/Micro'],datasets:[{data:[15,40,45],backgroundColor:['#27773E','#48C96A','#3EA55A'],borderWidth:0,hoverOffset:6}]}},
+      {id:'op3',title:'District Coverage Map (Views per District, K)',type:'bar',data:{labels:['TVM','KLM','PTA','ALP','ERN','IDK','EKM','TCR','PKD','MLP','KZD','WYD','CNU','KSD'],datasets:[{data:[980,870,820,750,940,620,890,810,760,840,950,580,690,670],backgroundColor:'#48C96A',borderRadius:6,borderSkipped:false}]}},
+    ],
+    callout:{ico:'📱',h:'₹0.06 CPV — Exceptional Efficiency for a Brand-New Product at Scale',p:'For a product launching into a crowded smartphone market, achieving ₹0.06 CPV across 13.1M views is a benchmark almost no brand-new product launch hits. The three-tier architecture was the reason — each tier pulled views at different efficiency points that averaged out to exceptional overall CPV.'}},
+    {lbl:'05 — What This Proves',h2:'',
+    ins:[
+      {n:'01',h:'Three-Tier Architecture is Not Optional',t:'Premium alone doesn\'t cover local. Nano alone doesn\'t build authority. The three-tier stack is what made it possible to dominate every segment simultaneously.'},
+      {n:'02',h:'Phase Mapping Matters',t:'Pre-launch, launch, and post-launch are fundamentally different communication challenges. Using the same creators and content for all three phases is what most campaigns get wrong.'},
+      {n:'03',h:'District Coverage is Brand Coverage',t:'In Kerala, every district is a distinct community. A campaign that reaches 10 districts but misses 4 has real gaps in brand coverage. Our zero-blank-spot principle is why this campaign owned Kerala.'},
+    ]}
+  ]
+},
+purplle:{
+  eye:'Case Study 03 — Beauty · Always-On · Multi-State',
+  title:'365 Days On.\nZero Gaps.\n<em>5 States. 12 Months. Owned.</em>',
+  sub:'Always-on influencer presence across 5+ states — including a Kerala Christmas surge with 35+ creators across all 14 districts deployed simultaneously.',
+  tags:['Purplle','Always-On','Multi-State','South India','Kerala Christmas','35+ Creators'],
+  kpis:[{n:'35+',l:'Kerala Christmas Creators'},{n:'12',l:'Months Active'},{n:'5+',l:'States Covered'},{n:'14',l:'KL Districts'}],kpiCols:4,
+  pal:'purplle',
+  sections:[
+    {lbl:'01 — Brand Overview',h2:'Never Go Dark. Ever.',p:['Purplle is one of India\'s fastest-growing beauty platforms. The mandate was absolute: zero tolerance for campaign gaps. Consistent influencer presence across South India, every single month, with seasonal burst activations in North and East India — without letting South India coverage slip.'],
+    ov:[{l:'Brand',v:'Purplle'},{l:'Coverage',v:'South India + Delhi + West Bengal + Odisha'},{l:'Campaign Type',v:'Always-On Monthly Engine + Seasonal Bursts'},{l:'Highlight',v:'Kerala Christmas: 35+ creators, all 14 districts'}]},
+    {lbl:'02 — The Challenge',h2:'Always-On is Harder Than\nAny Single Campaign.',
+    ch:[
+      {t:'Zero tolerance for gaps',d:'Brand presence had to be continuous — not periodic. A single dark month is a visibility regression that takes 3 months to recover from.'},
+      {t:'Seasonal activations without dropping South',d:'Delhi, West Bengal, and Odisha campaigns needed to run during key calendar moments without any reduction in South India coverage.'},
+      {t:'Kerala Christmas at scale',d:'The Christmas campaign required rapid deployment of 35+ creators simultaneously across all 14 Kerala districts — a significant coordination challenge on a festive deadline.'},
+    ]},
+    {lbl:'03 — Execution',h2:'Always-On Engine.\nSeasonal Surge Mode.',
+    exec:[
+      {s:'Foundation',t:'Monthly South India Engine',d:'A dedicated creator roster for South India that ran every single month — never cold, never needing ramp-up, always producing content.'},
+      {s:'Seasonal',t:'North & East India Burst Campaigns',d:'Delhi, West Bengal and Odisha activations timed to key calendar moments — running in parallel with South India, not replacing it.'},
+      {s:'Surge',t:'Kerala Christmas — 35+ Creators',d:'35+ creators deployed simultaneously across all 14 Kerala districts for Christmas — a coordinated single-day publish creating maximum festive feed saturation.'},
+      {s:'Management',t:'Year-Round Roster Management',d:'Active creator relationships maintained throughout the year — 365-day continuous visibility with no recruitment lags.'},
+    ]},
+    {lbl:'04 — Results',h2:'12 Months. 5 States.\nNot One Day Dark.',
+    rh:[{n:'12',l:'Months Active'},{n:'35+',l:'KL Christmas Creators'},{n:'5+',l:'States Covered'},{n:'0',l:'Campaign Gaps'}],rhC:4,
+    charts:[
+      {id:'pu1',title:'Monthly Creator Activation Volume',type:'bar',data:{labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov (Xmas)','Dec'],datasets:[{data:[18,18,20,19,22,18,20,24,22,25,38,20],backgroundColor:'#48C96A',borderRadius:6,borderSkipped:false}]}},
+      {id:'pu2',title:'State Coverage Distribution',type:'doughnut',data:{labels:['Kerala','TN','Karnataka','Delhi','West Bengal','Odisha'],datasets:[{data:[35,25,20,8,7,5],backgroundColor:['#48C96A','#27773E','#3EA55A','#1E2A4A','#2A5A3A','#162040'],borderWidth:0,hoverOffset:6}]}},
+    ],
+    callout:{ico:'💄',h:'The Definition of Always-On Done Right',p:'Most brands that claim always-on have 4-6 week gaps between activations. Purplle\'s engine had none. The creator roster was maintained year-round, which meant every month started from a position of strength — not from scratch.'}},
+    {lbl:'05 — What This Proves',h2:'',
+    ins:[
+      {n:'01',h:'Always-On Is a System, Not a Campaign',t:'You can\'t treat always-on like a series of campaigns with gaps. It requires a dedicated creator roster that\'s permanently relationship-managed — treated like an ongoing asset, not a quarterly project.'},
+      {n:'02',h:'Seasonal Surges Work Best Within Always-On',t:'The Christmas campaign landed harder because Purplle\'s audience was already warm from 11 months of consistent presence. A one-off seasonal burst from cold would have produced a fraction of the results.'},
+    ]}
+  ]
+},
+alps:{
+  eye:'Case Study 04 — Personal Care · Gender Expansion · Kerala',
+  title:'₹0.05 CPV.\nA Women\'s Brand Cracks Male Grooming.\n<em>Without Losing Its Female Base.</em>',
+  sub:'13 male micro-creators across Kerala. Real grooming routines. Measurable male user adoption. Zero erosion of the existing female customer base.',
+  tags:['Alps Goodness','Personal Care','Gender Expansion','Kerala','₹0.05 CPV','Male Micro-Creators'],
+  kpis:[{n:'₹0.05',l:'Cost Per View'},{n:'13',l:'Male Micro Creators'},{n:'Multi',l:'Districts Covered'},{n:'↑↑',l:'Male User Adoption'}],kpiCols:4,
+  pal:'alps',
+  sections:[
+    {lbl:'01 — Brand Overview',h2:'A Loved Women\'s Brand.\nInvisible to Men.',p:['Alps Goodness is a natural personal care brand with a strong, loyal female fanbase across Kerala. The growth opportunity: male grooming — a segment that simply didn\'t see Alps Goodness as made for them. Yet.'],
+    ov:[{l:'Brand',v:'Alps Goodness'},{l:'Category',v:'Natural Personal Care'},{l:'Target',v:'Male Grooming Segment — Kerala-Wide'},{l:'Constraint',v:'Cannot alienate existing female base'}]},
+    {lbl:'02 — The Challenge',h2:'Expand Without Diluting.\nA Tightrope Act.',
+    ch:[
+      {t:'Near-zero male adoption',d:'Despite strong female brand recognition across Kerala, Alps Goodness registered almost no male purchase behaviour or brand recall.'},
+      {t:'Perception shift required',d:'The product wasn\'t perceived as a men\'s brand — and that perception couldn\'t be changed through advertising alone. It needed real men using it credibly.'},
+      {t:'Female base protection',d:'Any push into male grooming risked alienating the existing loyal female customer base if the brand language shifted too far.'},
+      {t:'Budget efficiency',d:'The male expansion needed to be achieved at sustainable CPV — proving the segment was viable before scaling investment.'},
+    ]},
+    {lbl:'03 — The Approach',h2:'Real Men. Real Routines.\nNo Performance.',p:['Activated male micro-influencers across Kerala to show the product being used in everyday grooming — no overly stylised content, no forced masculinity. Just authentic, relatable routines that made the brand feel natural for men.'],
+    exec:[
+      {s:'Casting',t:'13 Male Micro-Creators',d:'Sourced 13 male micro-creators across multiple Kerala districts — chosen for authentic lifestyle content and genuine male audience demographics, not just follower counts.'},
+      {s:'Content',t:'Real Daily Grooming Routines',d:'Content focused on practical everyday use — morning routines, product integration, honest reactions. Not aspirational, not stylised. Real.'},
+      {s:'Targeting',t:'Balanced Audience Strategy',d:'Campaigns targeted male audiences for expansion while maintaining female-targeted content to protect existing brand relationships.'},
+      {s:'Tracking',t:'Male-Specific Sales Monitoring',d:'Tracked male purchase behaviour and brand recall uplift specifically — to separate male expansion results from baseline female performance.'},
+    ]},
+    {lbl:'04 — Results',h2:'₹0.05 CPV.\nA New Segment. Zero Erosion.',
+    rh:[{n:'₹0.05',l:'CPV Achieved'},{n:'↑↑',l:'Male Adoption'},{n:'0%',l:'Female Base Erosion'},{n:'Multi-DT',l:'District Coverage'}],rhC:4,
+    charts:[
+      {id:'al1',title:'CPV Benchmark Comparison',type:'bar',data:{labels:['Industry Average','Alps Campaign'],datasets:[{data:[0.25,0.05],backgroundColor:['rgba(26,34,64,0.2)','#48C96A'],borderRadius:10,borderSkipped:false,label:'CPV (₹)'}]},yCallbackFn:'₹'},
+      {id:'al2',title:'Audience Gender Split — Before vs After',type:'bar',data:{labels:['Before Campaign','After Campaign'],datasets:[{label:'Female %',data:[91,78],backgroundColor:'#48C96A',borderRadius:[6,0]},{label:'Male %',data:[9,22],backgroundColor:'#48C96A',borderRadius:[0,6]}]},stacked:true},
+    ],
+    callout:{ico:'💪',h:'₹0.05 CPV — One of Kerala\'s Most Efficient Gender-Expansion Campaigns',p:'The male grooming segment for personal care typically requires premium CPVs to crack because the audience is harder to convert. Achieving ₹0.05 — 5× below industry average — while also driving measurable male adoption makes this one of the most capital-efficient gender expansion campaigns executed in the Kerala market.'}},
+    {lbl:'05 — What This Proves',h2:'',
+    ins:[
+      {n:'01',h:'Authenticity Converts Harder Segments',t:'Male audiences in personal care are more cynical about advertising than female audiences. Real men doing real grooming routines cuts through where polished content fails.'},
+      {n:'02',h:'Micro-Creators Win Gender-Shift Campaigns',t:'Micro-creators have higher trust signals with their specific niche audiences. For a gender-expansion campaign that requires genuine credibility, micro beats macro.'},
+      {n:'03',h:'Expansion Doesn\'t Have to Mean Dilution',t:'Expanding into male grooming while protecting female brand equity isn\'t a paradox — it\'s a targeting precision problem. Solved with separate content tracks and audience strategies.'},
+    ]}
+  ]
+},
+bacardi:{
+  eye:'Case Study 05 — Events · Live Concert · Barter Model',
+  title:'40 Creators.\n3 Hours.\n<em>₹0. Sold Out.</em>',
+  sub:'Prateek Kuhad concert, days away, no paid budget. Fan-pit tickets and Bacardi hampers as barter. 40 creators onboarded and live in under 3 hours — the concert sold out that night.',
+  tags:['Bacardi','Concert Activation','Prateek Kuhad','100% Barter','3-Hour Turnaround','Zero Paid Budget'],
+  kpis:[{n:'40',l:'Creators Activated'},{n:'3 hrs',l:'Total Turnaround'},{n:'₹0',l:'Paid Budget'},{n:'🔥',l:'Sold Out'}],kpiCols:4,
+  pal:'bacardi',
+  sections:[
+    {lbl:'01 — The Situation',h2:'Concert in Days. No Budget.\nNo Time. No Problem.',p:['Bacardi was sponsoring a Prateek Kuhad concert in Kerala. The brief landed with days to go. No paid budget available. No time for standard influencer contracts. Just a pre-built creator network and the belief that the right offer gets an instant yes.'],
+    ov:[{l:'Brand',v:'Bacardi'},{l:'Event',v:'Prateek Kuhad Concert — Kerala'},{l:'Model',v:'100% Barter (Fan-Pit Tickets + Hampers)'},{l:'Timeline',v:'Campaign live in under 3 hours'}]},
+    {lbl:'02 — The Challenge',h2:'Standard Timelines Were\nCompletely Impossible.',
+    ch:[
+      {t:'Days to concert',d:'Standard influencer onboarding takes 2-3 weeks minimum. The concert was days away — the entire activation had to be designed for zero standard timeline.'},
+      {t:'No paid budget',d:'The entire activation had to run on 100% barter — fan-pit tickets and Bacardi hampers as the only currency. No money changed hands.'},
+      {t:'40 creators required',d:'A single creator wouldn\'t create the social buzz needed. 40 creators publishing simultaneously was the critical mass required.'},
+      {t:'Real-time coverage required',d:'Concert night content — real-time Instagram Stories from inside the venue — needed to feel live and authentic, not scheduled.'},
+    ]},
+    {lbl:'03 — How It Happened',h2:'Pre-Built Network.\nRight Offer.\nInstant Yes.',p:['We tapped our pre-built Kerala creator network and moved immediately. Fan-pit access and Bacardi hampers were the offer — compelling enough to get instant yeses from people who genuinely wanted to be at the concert.'],
+    exec:[
+      {s:'Network',t:'Pre-Built Creator Database Activated',d:'No cold outreach. Every creator in our Kerala network already had a relationship with the team — making initial response time near-instant.'},
+      {s:'Offer',t:'Barter: Tickets + Bacardi Hampers',d:'Fan-pit access and Bacardi hampers as the full offer — designed to be compelling enough to get immediate acceptance without negotiation.'},
+      {s:'Onboarding',t:'40 Creators in Under 3 Hours',d:'Briefing, acceptance confirmation, and content guidelines delivered via messaging apps. 40 creators briefed, confirmed, and prepared in under 3 hours.'},
+      {s:'Coverage',t:'Real-Time Concert Night Stories',d:'Live Instagram Stories coverage throughout the concert — organic, real-time, from inside the venue. Exactly the buzz format that drives ticket demand.'},
+    ]},
+    {lbl:'04 — The Result',h2:'40 Creators Live.\nConcert Sold Out.\n₹0 Spent.',
+    rh:[{n:'40',l:'Creators Live'},{n:'3 hrs',l:'Onboarding Time'},{n:'₹0',l:'Paid Budget'},{n:'Sold Out',l:'Concert'}],rhC:4,
+    charts:[
+      {id:'bc1',title:'Time to Activation Comparison',type:'bar',data:{labels:['Standard Influencer Campaign','Bacardi Concert Activation'],datasets:[{data:[336,3],backgroundColor:['rgba(26,34,64,0.2)','#48C96A'],borderRadius:10,borderSkipped:false,label:'Hours'}]}},
+      {id:'bc2',title:'Creator Response Rate',type:'doughnut',data:{labels:['Accepted Immediately','Accepted Within 1hr','Unable to Attend'],datasets:[{data:[65,25,10],backgroundColor:['#48C96A','#27773E','rgba(26,34,64,0.2)'],borderWidth:0,hoverOffset:6}]}},
+    ],
+    callout:{ico:'🎵',h:'The Pre-Built Network Is the Asset — Not the Campaign',p:'40 creators in 3 hours only happens because the relationships already existed. The campaign was fast because the network was already built. Every agency that starts creator relationships fresh on each brief will never achieve this speed — the database of trusted, responsive creators is what enables it.'}},
+    {lbl:'05 — What This Proves',h2:'',
+    ins:[
+      {n:'01',h:'Pre-Built Networks Enable Speed No Brief Can Create',t:'Standard influencer timelines exist because relationships don\'t. When you already have 40 creators who know your team and trust the offer, 3-hour activations become possible.'},
+      {n:'02',h:'Barter Works When the Offer Is Genuinely Compelling',t:'Fan-pit access at a Prateek Kuhad concert is a real incentive for real music fans. The barter model works when it\'s something creators actually want — not a box of products they didn\'t ask for.'},
+      {n:'03',h:'Real-Time Is the Most Powerful Concert Format',t:'Scheduled posts can promote concerts. Live Stories from inside the venue create FOMO in real-time — the kind of buzz that moves the needle on remaining ticket sales.'},
+    ]}
+  ]
+},
+quaker:{
+  eye:'Case Study 06 — FMCG · Onam Festival · Kerala',
+  title:'1,000 Influencers.\n14 Districts.\n<em>Onam Owned.</em>',
+  sub:'The most cluttered advertising window in South India. We deployed 1,000 creators simultaneously across all 14 Kerala districts — and made Quaker Oats the most talked-about brand of Onam.',
+  tags:['PepsiCo','Quaker Oats','Onam 2024','1000 Influencers','Kerala','Festive Domination'],
+  kpis:[{n:'1,000',l:'Influencers Activated'},{n:'14',l:'Kerala Districts'},{n:'#1',l:'Festive Recall'},{n:'↑↑',l:'Onam Sales'}],kpiCols:4,
+  pal:'quaker',
+  sections:[
+    {lbl:'01 — The Brand & Brief',h2:'Onam Is the Hardest Advertising\nWindow in South India.',p:['Onam is the single most competitive advertising period in Kerala. Every major brand shows up. Everyone fights for the same audience. Quaker Oats didn\'t want to just show up — they wanted to own the conversation. Completely.'],
+    ov:[{l:'Brand',v:'PepsiCo — Quaker Oats'},{l:'Campaign',v:'Onam Festive Domination'},{l:'Coverage',v:'All 14 Kerala Districts'},{l:'Scale',v:'1,000 Influencers Simultaneously'}]},
+    {lbl:'02 — The Challenge',h2:'When Every Brand Shows Up,\nVolume Wins.',
+    ch:[
+      {t:'Onam is the most cluttered period',d:'Every competing brand runs heavy campaigns in the exact same window. Standard campaigns disappear into the noise.'},
+      {t:'Genuine dominance required',d:'The brief wasn\'t "be present during Onam." It was "own Onam." That requires a fundamentally different scale of activation.'},
+      {t:'Cultural authenticity essential',d:'Onam content that doesn\'t feel authentically Keralite fails immediately — the audience has a zero-tolerance policy for tone-deaf festive advertising.'},
+      {t:'Sales conversions alongside awareness',d:'Pure reach metrics weren\'t enough. The campaign had to drive actual Onam purchase uplift — trackable, state-level sales data.'},
+    ]},
+    {lbl:'03 — The Strategy',h2:'When the Feed is Crowded,\nBecome Unavoidable.',p:['The answer to Onam clutter is not better creative. It\'s scale and trust. We activated 1,000 influencers simultaneously across all 14 Kerala districts — ensuring every household encountered Quaker Oats from someone they personally trust, during the most important cultural moment of the year.'],
+    exec:[
+      {s:'Recruitment',t:'1,000 Creators — All 14 Districts',d:'Recruited creators from all 14 districts to ensure complete geographic coverage. Every pocket of Kerala had at least one trusted local voice speaking about Quaker Oats.'},
+      {s:'Content',t:'Onam-Themed Cultural Content',d:'Culturally resonant content formats for every creator tier — Onam spreads featuring Quaker Oats, traditional recipe integrations, and festive breakfast stories.'},
+      {s:'Timing',t:'Simultaneous Publish — Maximum Saturation',d:'Coordinated simultaneous publishing across all 1,000 creators during the peak Onam window — creating a feed takeover moment rather than a slow drip.'},
+      {s:'Measurement',t:'District-Level Sales Tracking',d:'Engagement and sales data tracked district-by-district throughout the festival window — allowing real-time optimisation and post-campaign attribution.'},
+    ]},
+    {lbl:'04 — Results',h2:'#1 Festive Brand Recall.\n14 Districts.\nOnam Owned.',
+    rh:[{n:'1,000',l:'Creators Deployed'},{n:'14',l:'Districts Covered'},{n:'#1',l:'Festive Recall'},{n:'↑↑',l:'Onam Sales'}],rhC:4,
+    charts:[
+      {id:'qk1',title:'District-Level Creator Deployment',type:'bar',data:{labels:['TVM','KLM','PTA','ALP','ERN','IDK','EKM','TCR','PKD','MLP','KZD','WYD','CNU','KSD'],datasets:[{data:[90,75,70,65,80,55,85,72,68,74,82,52,60,62],backgroundColor:'#48C96A',borderRadius:6,borderSkipped:false}]}},
+      {id:'qk2',title:'Creator Tier Breakdown',type:'doughnut',data:{labels:['Nano (<10K)','Micro (10-50K)','Mid-Tier (50-200K)'],datasets:[{data:[55,35,10],backgroundColor:['#48C96A','#3EA55A','#27773E'],borderWidth:0,hoverOffset:6}]}},
+    ],
+    callout:{ico:'🌾',h:'1,000 Trusted Voices in One Moment — That\'s Not Advertising. That\'s Culture.',p:'When 1,000 people that your friends, family, and neighbours follow all talk about the same brand on the same day, it doesn\'t feel like advertising. It feels like a cultural moment. That\'s the difference between running a festive campaign and owning a festival.'}},
+    {lbl:'05 — What This Proves',h2:'',
+    ins:[
+      {n:'01',h:'Scale is the Answer to Clutter',t:'When every brand is advertising, the only way to break through is to be unavoidable. 1,000 creators across 14 districts is unavoidable in a state the size of Kerala.'},
+      {n:'02',h:'Cultural Authenticity at Scale',t:'Onam content has to feel genuinely Keralite. Coordinating authentic content across 1,000 creators while maintaining cultural resonance requires content guidelines that give creative freedom within cultural guardrails.'},
+      {n:'03',h:'Nano-Influencers Win Festive Campaigns',t:'55% nano creators was a deliberate choice. During Onam, people trust the voices they know personally. Nano creators have the highest trust-per-follower ratio — exactly what a festive campaign needs.'},
+    ]}
+  ]
+},
+page3:{
+  eye:'Case Study 07 — Luxury · Lifestyle · Premium Positioning',
+  title:'From Market Entrant to\nKerala\'s #1 Luxury Salon Brand.\n<em>Through the Right Voices.</em>',
+  sub:'50 premium lifestyle influencers + celebrity integration. Experience-driven storytelling that made audiences want to be there — not just see it.',
+  tags:['Page 3 Salon','Luxury Salon','Kerala','Celebrity Integration','Premium Positioning','Lifestyle Influencers'],
+  kpis:[{n:'50',l:'Premium Influencers'},{n:'#1',l:'Luxury Recall — KL'},{n:'↑↑',l:'Premium Footfall'},{n:'Celeb',l:'Association Achieved'}],kpiCols:4,
+  pal:'page3',
+  sections:[
+    {lbl:'01 — Brand Overview',h2:'A Luxury Salon That Needs to\nFeel Like the Only Luxury Salon.',p:['Page 3 Salon is a premium luxury salon brand in Kerala aiming to become the definitive high-end destination — where clients don\'t just get a service, they get an experience worth talking about online and offline.'],
+    ov:[{l:'Brand',v:'Page 3 Salon'},{l:'Category',v:'Premium Luxury Salon'},{l:'Market',v:'Kerala'},{l:'Goal',v:'#1 luxury salon brand positioning in Kerala'}]},
+    {lbl:'02 — The Challenge',h2:'Luxury Positioning Isn\'t\nExplained — It\'s Felt.',
+    ch:[
+      {t:'Established competitor dominance',d:'Kerala\'s premium salon market had well-established players with loyal high-end clientele. Breaking into the top position required more than quality service.'},
+      {t:'Aspiration, not discounts',d:'A high-end audience doesn\'t respond to price promotions. Content had to make people want the experience — not want the deal.'},
+      {t:'Premium price justification',d:'The brand needed to justify a premium price point through perception — making the content itself feel expensive enough to be associated with the brand.'},
+      {t:'Sustained recall',d:'Luxury positioning isn\'t a one-campaign achievement. The brand recall had to outlast individual activations and build a lasting premium identity.'},
+    ]},
+    {lbl:'03 — Strategy',h2:'50 Premium Voices.\nOne Aspirational Identity.',p:['Paired celebrity association with premium lifestyle influencers who told experience stories — not service reviews. The content was aspirational by design, making the audience want to be there before they knew the price.'],
+    exec:[
+      {s:'Curation',t:'50 Premium Lifestyle Influencers',d:'Verified premium audience demographics — not just follower count. Creators whose own content positioned them as aspirational lifestyle voices across Kerala.'},
+      {s:'Celebrity',t:'Celebrity Integration for Authority',d:'Celebrity presence was used for brand authority and aspiration — the credibility signal that communicates "even they go here" to the target audience.'},
+      {s:'Content',t:'Experience-Driven Storytelling',d:'Content featured salon visits, transformation reveals, and luxury atmosphere capture — making viewers feel the experience, not just see a service.'},
+      {s:'Measurement',t:'Premium Footfall & Engagement Tracking',d:'Tracked premium audience footfall uplift and high-net-worth engagement metrics — not just reach and likes.'},
+    ]},
+    {lbl:'04 — Results',h2:'Kerala\'s Most Aspirational\nLuxury Salon Brand.',
+    rh:[{n:'50',l:'Premium Influencers'},{n:'#1',l:'KL Luxury Recall'},{n:'↑↑',l:'Premium Footfall'},{n:'Celeb',l:'Association'}],rhC:4,
+    charts:[
+      {id:'p31',title:'Influencer Tier & Audience Quality',type:'doughnut',data:{labels:['Celebrity','Macro (500K+)','Mid-Tier Premium','Lifestyle Micro'],datasets:[{data:[10,20,35,35],backgroundColor:['#27773E','#3EA55A','#48C96A','#1E5A30'],borderWidth:0,hoverOffset:6}]}},
+      {id:'p32',title:'Premium Footfall Growth (Index)',type:'line',data:{labels:['Pre-Campaign','M1','M2','M3','M4','Post'],datasets:[{data:[100,115,132,148,160,172],borderColor:'#3EA55A',backgroundColor:'rgba(62,165,90,0.08)',borderWidth:2.5,pointRadius:4,pointBackgroundColor:'#3EA55A',fill:true,tension:0.4,label:'Footfall Index'}]}},
+    ],
+    callout:{ico:'✨',h:'Luxury is Felt Before It\'s Understood — That\'s Why Content Works',p:'High-end clients don\'t choose a salon after seeing its menu. They choose it because it feels like the kind of place they belong. 50 premium voices consistently portraying the experience as aspirational did what any amount of service quality promotion could not: created desire before the client ever walked in.'}},
+    {lbl:'05 — What This Proves',h2:'',
+    ins:[
+      {n:'01',h:'Premium Positioning Requires Premium Creator Curation',t:'Activating regular beauty creators for a luxury brand undermines the positioning. The influencer\'s own aesthetic, audience demographics, and content style have to match the brand\'s positioning tier.'},
+      {n:'02',h:'Experience Content Beats Service Content',t:'Telling viewers what treatments are available is less powerful than making them feel the salon visit itself. Storytelling around the experience creates desire; specifications create decisions.'},
+      {n:'03',h:'Celebrity is Authority, Not Just Reach',t:'The celebrity integration wasn\'t chosen for follower count. It was chosen for the credibility signal it sends — the "even they go there" association that permanently elevates brand perception.'},
+    ]}
+  ]
+},
+neo:{
+  eye:'Case Study 08 — Skincare · Healthcare · Trust Building',
+  title:'From Unknown to Trusted.\n<em>In One Campaign Cycle.</em>',
+  sub:'Real patient stories. Honest before-and-afters. Local creators. Zero brand equity at launch — Top 3 local search by the end. A new skincare clinic became a trusted local name.',
+  tags:['Neo Derma','Skincare Clinic','Kerala','Trust Building','Healthcare','Patient Stories'],
+  kpis:[{n:'↑↑',l:'Inquiries & Walk-ins'},{n:'Top 3',l:'Local Search'},{n:'0→',l:'Trust Built'},{n:'Local',l:'Creator Network'}],kpiCols:4,
+  pal:'neo',
+  sections:[
+    {lbl:'01 — The Brand Situation',h2:'Healthcare Trust Is Not Bought.\nIt\'s Built.',p:['Neo Derma is a Kerala skincare clinic entering one of the hardest markets to crack — healthcare, where trust is the primary purchase driver and no amount of advertising substitutes for genuine credibility. They had zero brand equity. The clock was ticking.'],
+    ov:[{l:'Brand',v:'Neo Derma Skincare Clinic'},{l:'Category',v:'Healthcare / Aesthetic Dermatology'},{l:'Start Point',v:'Zero brand recognition, zero patient base'},{l:'Goal',v:'Establish trust and drive clinic inquiries'}]},
+    {lbl:'02 — The Challenge',h2:'New Entrant. Zero Trust.\nHighly Informed Patients.',
+    ch:[
+      {t:'Zero brand equity',d:'Competing against established clinics with loyal patients and years of local recognition — starting from absolute zero in a trust-dependent category.'},
+      {t:'Trust cannot be manufactured through ads',d:'Healthcare patients are actively suspicious of promotional content. Traditional advertising backfires — it triggers scepticism rather than confidence.'},
+      {t:'Needed real inquiries, not impressions',d:'Reach and engagement metrics were irrelevant. The campaign had to translate into actual patient inquiries and clinic walk-ins.'},
+      {t:'Differentiation on credibility, not budget',d:'The campaign had to build genuine credibility — not just visibility — in a market where competitors had far more history and patient reviews.'},
+    ]},
+    {lbl:'03 — Strategy',h2:'Authentic Over Polished.\nEvery Time.',p:['We built the brand through real patient journeys — honest results, real doctors, genuine before-and-afters. No staged studio photography. No scripted testimonials. Trust isn\'t bought. It\'s built one credible story at a time.'],
+    exec:[
+      {s:'Network',t:'Local Beauty & Lifestyle Creators',d:'Collaborated with local creators whose audiences were already engaged and trusted — people in the same communities as Neo Derma\'s target patients.'},
+      {s:'Content',t:'Real Patient Treatment Journeys',d:'Documented genuine patient treatment experiences — honest timelines, real outcomes, authentic reactions. Content that felt like a friend\'s review, not an advertisement.'},
+      {s:'Credibility',t:'Doctor Credentials & Expertise',d:'Featured real doctors, their qualifications, and clinical expertise — giving audiences the professional credibility signals healthcare decisions require.'},
+      {s:'Tracking',t:'Weekly Inquiry & Conversion Monitoring',d:'Tracked inquiry volume and in-clinic conversion rates every week — allowing rapid content optimisation based on what was actually driving bookings.'},
+    ]},
+    {lbl:'04 — Results',h2:'Trusted Local Brand.\nFrom Zero.\nOne Campaign.',
+    rh:[{n:'↑↑',l:'Clinic Inquiries'},{n:'Top 3',l:'Local Search'},{n:'Local',l:'Brand Recall'},{n:'Trusted',l:'Destination Status'}],rhC:4,
+    charts:[
+      {id:'nd1',title:'Weekly Inquiry Volume Growth',type:'line',data:{labels:['Pre','Wk1','Wk2','Wk3','Wk4','Wk5','Wk6','Wk7','Wk8'],datasets:[{data:[8,14,22,35,48,58,65,72,80],borderColor:'#10B981',backgroundColor:'rgba(16,185,129,0.08)',borderWidth:2.5,pointRadius:3,pointBackgroundColor:'#10B981',fill:true,tension:0.4,label:'Weekly Inquiries'}]}},
+      {id:'nd2',title:'Lead Source After Campaign',type:'doughnut',data:{labels:['Creator Content','Local Search','Direct/Referral','Other'],datasets:[{data:[48,28,16,8],backgroundColor:['#48C96A','#27773E','#3EA55A','rgba(26,34,64,0.2)'],borderWidth:0,hoverOffset:6}]}},
+    ],
+    callout:{ico:'🏥',h:'Top 3 Local Search — Organic Discovery + Influencer Awareness Together',p:'The influencer campaign didn\'t just drive direct inquiries — it built enough brand awareness that patients started actively searching for Neo Derma by name, organically improving local search ranking alongside the paid awareness drive. The two compounded each other.'}},
+    {lbl:'05 — What This Proves',h2:'',
+    ins:[
+      {n:'01',h:'Healthcare Trust Is Built Through Patients, Not Brands',t:'The most powerful voice in healthcare is a real patient who got a real result. No brand-led content can compete with an authentic patient journey story told by someone in the audience\'s own community.'},
+      {n:'02',h:'Authentic Content and Search Rankings Are Connected',t:'Influencer campaigns that drive genuine branded searches compound in SEO value. Neo Derma\'s top-3 local search position wasn\'t achieved by paid search — it was earned through real brand awareness.'},
+      {n:'03',h:'Doctor-Led Content Is the Healthcare Credibility Signal',t:'Showing real doctors with real credentials in content addresses the primary anxiety of first-time clinic visitors. Clinical credibility + real patient results = conversion.'},
+    ]}
+  ]
+},
+ashtamudi:{
+  eye:'Case Study 09 — Lifestyle · International · Cross-Border',
+  title:'Kerala to Dubai.\n<em>A Regional Brand Goes Global</em>\n— Simultaneously.',
+  sub:'Parallel campaigns in Kerala and Dubai. Cultural authenticity preserved in both markets. The first Kerala brand to run a true simultaneous two-market influencer campaign.',
+  tags:['Ashtamudi','Kerala Brand','Dubai Expansion','Cross-Border Campaign','International','Diaspora Targeting'],
+  kpis:[{n:'2',l:'Markets Simultaneously'},{n:'Dubai',l:'International Presence'},{n:'↑',l:'Global Visibility'},{n:'100%',l:'Cultural Authenticity'}],kpiCols:4,
+  pal:'ashtamudi',
+  sections:[
+    {lbl:'01 — Brand Overview',h2:'A Kerala Brand With\nGlobal Ambition.',p:['Ashtamudi is a Kerala-rooted lifestyle brand with deep cultural identity — known for authentic, heritage-inspired products. The ambition was clear: go international. Starting with Dubai, home to one of the world\'s largest Kerala diaspora communities.'],
+    ov:[{l:'Brand',v:'Ashtamudi'},{l:'Category',v:'Kerala Lifestyle & Heritage Products'},{l:'Expansion Market',v:'Dubai — UAE'},{l:'Campaign',v:'Simultaneous Kerala + Dubai Activation'}]},
+    {lbl:'02 — The Challenge',h2:'Go Global Without\nLosing What Makes You Local.',
+    ch:[
+      {t:'International expansion without dilution',d:'The brand\'s value is its authentic Kerala identity. Entering Dubai required maintaining that identity completely — not adapting the brand into something more generic.'},
+      {t:'Two audiences, two contexts',d:'Kerala audiences and Dubai audiences have different relationships with the brand — locals feel pride, diaspora feel nostalgia and connection. Both are real but require different content.'},
+      {t:'Brand consistency across borders',d:'Maintaining a unified brand identity while running market-specific content in two very different geographies is a complex creative and coordination challenge.'},
+    ]},
+    {lbl:'03 — Strategy',h2:'Two Conversations.\nOne Identity.',p:['Parallel campaigns — local creators in each market, content tailored to each audience, one consistent brand. Kerala spoke to roots and pride. Dubai spoke to nostalgia and aspiration. Same brand, two conversations.'],
+    exec:[
+      {s:'Kerala',t:'Kerala Campaign — Roots & Pride',d:'Kerala-based creators spoke to local pride in the brand — heritage, craftsmanship, authentic Kerala identity. Content designed for an audience that knows the brand\'s context.'},
+      {s:'Dubai',t:'Dubai Campaign — Nostalgia & Discovery',d:'Dubai creators (Kerala diaspora-connected) spoke to homesickness, heritage connection, and authentic Kerala luxury — for an audience that misses Kerala and loves discovering it globally.'},
+      {s:'Consistency',t:'Unified Brand Identity Across Both',d:'Brand visuals, messaging pillars, and cultural tone remained consistent across both markets — only the specific cultural reference points changed.'},
+      {s:'Measurement',t:'Separate Market Tracking',d:'Dubai brand recall and inquiry metrics tracked separately from Kerala results — allowing clear attribution and market-specific ROI analysis.'},
+    ]},
+    {lbl:'04 — Results',h2:'First Kerala Brand in Dubai.\nCultural Authenticity Intact.',
+    rh:[{n:'2',l:'Markets Active'},{n:'Dubai',l:'Brand Presence'},{n:'Diaspora',l:'Reached'},{n:'0%',l:'Brand Dilution'}],rhC:4,
+    charts:[
+      {id:'ash1',title:'Campaign Reach Distribution',type:'doughnut',data:{labels:['Kerala Audience','Dubai Diaspora','Dubai Local Lifestyle'],datasets:[{data:[65,22,13],backgroundColor:['#48C96A','#3EA55A','#27773E'],borderWidth:0,hoverOffset:6}]}},
+      {id:'ash2',title:'Dubai Brand Recall Growth',type:'line',data:{labels:['Pre-Campaign','Week 2','Week 4','Week 6','Post'],datasets:[{data:[2,18,34,48,58],borderColor:'#48C96A',backgroundColor:'rgba(72,201,106,0.08)',borderWidth:2.5,pointRadius:4,pointBackgroundColor:'#48C96A',fill:true,tension:0.4,label:'Dubai Recall Index'}]}},
+    ],
+    callout:{ico:'🌏',h:'A Kerala-Rooted Identity Is an International Asset — When Used Correctly',p:'The Ashtamudi campaign proved that geographic specificity — a deep, authentic Kerala identity — is not a barrier to international expansion. For the diaspora in Dubai, it\'s the core attraction. The campaign worked because it never tried to hide where the brand came from. It celebrated it.'}},
+    {lbl:'05 — What This Proves',h2:'',
+    ins:[
+      {n:'01',h:'Cultural Authenticity Travels',t:'The strongest international expansion strategy for a regional brand is not to become more generic — it\'s to become more specifically itself. Diaspora audiences want genuine authenticity, not adaptation.'},
+      {n:'02',h:'Local Creators in Each Market Are Non-Negotiable',t:'A Kerala creator talking to a Dubai audience feels imported. A Dubai creator with Kerala roots talking to a Dubai audience feels authentic. The distinction matters enormously.'},
+      {n:'03',h:'Parallel Campaigns Are Not Double the Work',t:'The campaign shared brand assets, guidelines, and strategy. What differed was the creator selection and cultural reference points. Parallel execution is a systems challenge, not a creative one.'},
+    ]}
+  ]
+},
+hash:{
+  eye:'Case Study 10 — Fashion · Cross-State · Pongal Campaign',
+  title:'A Kerala Brand Enters\nTamil Nadu at ₹0.08 CPV.\n<em>On Zero Prior Awareness.</em>',
+  sub:'7 native Tamil Nadu micro-creators. Pongal-themed fashion in Tamil. Real sales uplift in a market that didn\'t know the brand a month earlier.',
+  tags:['Hashboosh','Kerala Fashion','Tamil Nadu','Pongal Campaign','Market Entry','₹0.08 CPV'],
+  kpis:[{n:'₹0.08',l:'Cost Per View'},{n:'7',l:'TN Micro Creators'},{n:'Multi',l:'TN Cities'},{n:'↑',l:'TN Sales Growth'}],kpiCols:4,
+  pal:'hash',
+  sections:[
+    {lbl:'01 — Brand Overview',h2:'Strong in Kerala.\nInvisible in Tamil Nadu.',p:['Hashboosh is a Kerala-based clothing brand with strong home-state recognition. The Pongal campaign was their first real push into Tamil Nadu — new market, new audience, completely different cultural context, same ambitious goal: drive real sales.'],
+    ov:[{l:'Brand',v:'Hashboosh'},{l:'Home Market',v:'Kerala'},{l:'Expansion',v:'Tamil Nadu'},{l:'Campaign',v:'Pongal Festival — Language & Culture Native'}]},
+    {lbl:'02 — The Challenge',h2:'Zero Awareness.\nLimited Budget.\nNew Market.',
+    ch:[
+      {t:'Zero Tamil Nadu brand awareness',d:'Hashboosh had no recognition, no existing customers, and no word-of-mouth in Tamil Nadu. Starting from complete scratch in a state that didn\'t know the brand existed.'},
+      {t:'Budget constraints',d:'Budget ruled out mass media. The entire Tamil Nadu market entry had to be achieved through influencer efficiency — maximum impact per rupee.'},
+      {t:'Cultural authenticity required',d:'Tamil Nadu audiences are highly sensitive to brands that feel imported or inauthentic. The campaign had to feel native to Tamil Nadu — not like a Kerala brand trying to fit in.'},
+      {t:'Real sales, not just awareness',d:'The success metric was Tamil Nadu sales uplift, not just reach. Awareness campaigns don\'t count unless they convert.'},
+    ]},
+    {lbl:'03 — Strategy',h2:'Go Local or Go Home.',p:['Activated micro-influencers who were native to Tamil Nadu — people who actually celebrate Pongal, speak Tamil naturally, and wear fashion in those cities. The campaign felt like it belonged there because it genuinely did.'],
+    exec:[
+      {s:'Casting',t:'7 Tamil Nadu Native Micro-Creators',d:'Sourced exclusively from Tamil Nadu cities — native Tamil speakers, genuine Pongal celebrators, fashion-adjacent content creators with authentic TN audience demographics.'},
+      {s:'Content',t:'Pongal-Themed Fashion in Tamil',d:'Content created in native Tamil — culturally accurate Pongal fashion content that felt like it was made by and for Tamil Nadu audiences.'},
+      {s:'Distribution',t:'Multi-City TN Coverage',d:'Creators distributed across multiple Tamil Nadu cities for statewide coverage — not just Chennai, but genuine multi-market presence.'},
+      {s:'Tracking',t:'TN-Specific Sales Attribution',d:'Tamil Nadu sales uplift and conversion tracked post-campaign separately from Kerala baseline — clear market-entry ROI attribution.'},
+    ]},
+    {lbl:'04 — Results',h2:'₹0.08 CPV.\nNew Market Entered.\nReal Sales Recorded.',
+    rh:[{n:'₹0.08',l:'CPV'},{n:'7',l:'Native TN Creators'},{n:'Multi',l:'Cities Covered'},{n:'↑',l:'TN Sales'}],rhC:4,
+    charts:[
+      {id:'hb1',title:'CPV vs New Market Entry Benchmark',type:'bar',data:{labels:['New Market Average CPV','Hashboosh Pongal Campaign'],datasets:[{data:[0.45,0.08],backgroundColor:['rgba(26,34,64,0.2)','#48C96A'],borderRadius:10,borderSkipped:false,label:'CPV (₹)'}]}},
+      {id:'hb2',title:'Sales Attribution — TN Growth',type:'line',data:{labels:['Pre-Campaign','Wk1','Wk2','Wk3 Pongal','Wk4','Post'],datasets:[{data:[0,12,28,65,48,35],borderColor:'#3EA55A',backgroundColor:'rgba(62,165,90,0.08)',borderWidth:2.5,pointRadius:4,pointBackgroundColor:'#3EA55A',fill:true,tension:0.4,label:'TN Sales Index'}]}},
+    ],
+    callout:{ico:'👗',h:'₹0.08 CPV in a Zero-Awareness Market — Exceptional Efficiency for Market Entry',p:'Entering a new market typically commands CPVs 3-5× higher than established markets because the audience has zero brand familiarity. Achieving ₹0.08 CPV in Tamil Nadu from a standing start — combined with real sales conversion — makes this one of the most capital-efficient new market entries in Kerala fashion\'s recent history.'}},
+    {lbl:'05 — What This Proves',h2:'',
+    ins:[
+      {n:'01',h:'Native Creators Beat Translated Content',t:'A Kerala creator\'s content translated to Tamil doesn\'t work. A Tamil creator\'s Pongal content works because it is authentically Tamil. Cultural belonging cannot be manufactured — it has to be cast.'},
+      {n:'02',h:'Festivals Are the Lowest-Friction Market Entry',t:'Pongal gave Hashboosh a natural reason to be present in Tamil Nadu — a culturally relevant moment when fashion is front-of-mind and audiences are actively seeking new looks. The festival does part of the persuasion work.'},
+      {n:'03',h:'Micro-Creators Win New Market Entries',t:'In an unfamiliar market, the trust radius of a micro-creator is more powerful than the reach radius of a macro-creator. People buy from people they trust, and micro-creators in small cities are deeply trusted locally.'},
+    ]}
+  ]
+},
+};
+
+// ═══════════════════════════════
+// RENDER ENGINE
+// ═══════════════════════════════
+function renderCS(key){
+  const d=CS[key];if(!d)return '';
+  const pal=PALETTES[d.pal]||PALETTES.faces;
+  const kc=d.kpiCols||3;
+  const bL=`border-left-color:var(--green)`;
+  let h=`
+  <div class="cs-page">
+    <div class="cs-hero" style="--hero-bg:${pal.hero}">
+      <div class="cs-hero-bg"></div>
+      <div class="cs-hero-pattern"></div>
+      <div class="cs-hero-dots"></div>
+      <div class="cs-hero-orb"></div>
+      <div class="cs-hero-orb2"></div>
+      <div class="cs-hero-inner">
+        <div class="cs-hero-eye">${d.eye}</div>
+        <h1>${d.title.replace(/\n/g,'<br>')}</h1>
+        <p class="cs-hero-sub">${d.sub}</p>
+        <div class="cs-tags">${d.tags.map(t=>`<span class="cs-tag">${t}</span>`).join('')}</div>
+        <div class="kpi-strip" style="grid-template-columns:repeat(${kc},1fr)">
+          ${d.kpis.map((k,i)=>`<div class="kpi-block"${i>0?' style="padding-left:30px"':''}><div class="kpi-big" style="color:${['#48C96A','#ffffff','#3EA55A','rgba(255,255,255,0.75)'][i%4]}">${k.n}</div><div class="kpi-sm">${k.l}</div></div>`).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="cs-body">
+      <div class="cs-content">`;
+
+  d.sections.forEach(sec=>{
+    h+=`<div class="cs-section reveal">`;
+    if(sec.h2&&sec.h2.trim())h+=`<h2 style="${bL}">${sec.h2.replace(/\n/g,'<br>')}</h2>`;
+    if(sec.p)sec.p.forEach(p=>{if(p.trim())h+=`<p>${p}</p>`});
+    if(sec.ov){h+=`<div class="ov-grid">`;sec.ov.forEach(o=>h+=`<div class="ov-card"><div class="ov-lbl">${o.l}</div><div class="ov-val">${o.v}</div></div>`);h+=`</div>`;}
+    if(sec.ch){h+=`<div class="ch-list">`;sec.ch.forEach(c=>h+=`<div class="ch-item"><div class="ch-icon">◎</div><p class="ch-txt"><strong>${c.t}.</strong> ${c.d}</p></div>`);h+=`</div>`;}
+    if(sec.exec){h+=`<div class="exec-grid" style="--cc-a:${pal.a};--cc-b:${pal.b}">`;sec.exec.forEach((e,i)=>h+=`<div class="exec-card"><div class="exec-step">${e.s}</div><div class="exec-title">${e.t}</div><p class="exec-desc">${e.d}</p></div>`);h+=`</div>`;}
+    if(sec.rh){
+      h+=`<div class="results-bar" style="grid-template-columns:repeat(${sec.rhC||3},1fr)">`;
+      sec.rh.forEach((r,i)=>h+=`<div class="res-item"><div class="res-num" style="color:${['#48C96A','#ffffff','#3EA55A','rgba(255,255,255,0.7)'][i%4]}">${r.n}</div><div class="res-lbl">${r.l}</div></div>`);
+      h+=`</div>`;
+    }
+    if(sec.charts){
+      h+=`<div class="chart-row">`;
+      sec.charts.forEach(c=>h+=`<div class="chart-box"><div class="chart-lbl">${c.title}</div><div class="chart-wrap"><canvas id="${c.id}"></canvas></div></div>`);
+      h+=`</div>`;
+    }
+    if(sec.callout)h+=`<div class="result-callout"><div class="rc-icon"><span class="rc-icon-txt">${sec.callout.ico}</span></div><div><div class="rc-h">${sec.callout.h}</div><p class="rc-p">${sec.callout.p}</p></div></div>`;
+    if(sec.ins){h+=`<div class="ins-grid">`;sec.ins.forEach(i=>h+=`<div class="ins-card"><div class="ins-n">${i.n}</div><div class="ins-h">${i.h}</div><p class="ins-t">${i.t}</p></div>`);h+=`</div>`;}
+    if(sec.quote)h+=`<div class="quote-block"><p class="q-full">${sec.quote.t}</p><div class="q-by">${sec.quote.by}</div></div>`;
+    if(sec.applies){h+=`<div class="applies-box"><h4>How This Applies to Your Business</h4><ul>`;sec.applies.forEach(a=>h+=`<li>${a}</li>`);h+=`</ul></div>`;}
+    h+=`</div>`;
+  });
+
+  h+=`</div></div></div>`;
+  return h;
+}
+
+function initCharts(key){
+  const d=CS[key];if(!d)return;
+  const pal=PALETTES[d.pal];
+  const MUT='rgba(107,118,136,0.9)',RULE='rgba(42,110,63,0.07)';
+  d.sections.forEach(sec=>{
+    if(!sec.charts)return;
+    sec.charts.forEach(cfg=>{
+      const el=document.getElementById(cfg.id);if(!el)return;
+      const isDoughnut=cfg.type==='doughnut';
+      const isLine=cfg.type==='line';
+      const opts={
+        responsive:true,maintainAspectRatio:false,
+        plugins:{
+          legend:{display:isDoughnut,position:'bottom',labels:{font:{size:10,family:'Poppins'},color:MUT,padding:10,boxWidth:8,boxHeight:8}},
+          tooltip:{callbacks:{label:c=>isDoughnut?' '+c.parsed+'%':isLine?' '+c.parsed.y.toLocaleString():''+c.parsed.y+(cfg.yCallbackFn?('  ('+cfg.yCallbackFn+c.parsed.y+')'):'')}}
+        },
+        scales:isDoughnut?undefined:{
+          x:{grid:{display:false},ticks:{font:{size:10,family:'Poppins'},color:MUT}},
+          y:{
+            display:isLine||!!cfg.yCallbackFn,
+            grid:{color:RULE},
+            stacked:cfg.stacked||false,
+            ticks:{font:{size:10,family:'Poppins'},color:MUT,callback:cfg.yCallbackFn?v=>cfg.yCallbackFn+v:undefined}
+          }
+        }
+      };
+      if(cfg.stacked){opts.scales.x.stacked=true}
+      chartInst[cfg.id]=new Chart(el,{type:cfg.type,data:cfg.data,options:opts});
+    });
+  });
+}
+
+// ═══════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════
+function showHome(){
+  killCharts();
+  document.getElementById('home').classList.add('active');
+  document.getElementById('cs-page').classList.remove('active');
+  document.getElementById('nav-r').innerHTML=`<span style="font-size:10px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.22)">10 Case Studies</span>`;
+  document.getElementById('particles').style.display='block';
+  window.scrollTo(0,0);
+  // re-observe reveals
+  document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>{el.classList.remove('in');revObs.observe(el)});
+}
+
+function go(key){
+  killCharts();
+  const html=renderCS(key);
+  document.getElementById('cs-body').innerHTML=html;
+  document.getElementById('home').classList.remove('active');
+  document.getElementById('cs-page').classList.add('active');
+  document.getElementById('particles').style.display='none';
+  document.getElementById('nav-r').innerHTML=`<button class="nav-back" onclick="showHome()"><svg viewBox="0 0 16 16"><polyline points="10 12 6 8 10 4"/></svg>All Case Studies</button>`;
+  window.scrollTo(0,0);
+  // init reveals on new page
+  setTimeout(()=>{
+    document.querySelectorAll('#cs-body .reveal,#cs-body .reveal-l,#cs-body .reveal-r').forEach(el=>revObs.observe(el));
+    initCharts(key);
+  },120);
+}
+</script>
+</body>
+</html>
